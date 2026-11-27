@@ -87,7 +87,7 @@ Passing a flag to a goal it does not belong to, as a user property (`-D`) or in 
 - `allowDependencyValidationFailure` (default=false) allow a mismatch in the project's coordinates or its dependency tree, printing a warning instead of an error. It does not cover the other checks, which each have their own `allow*ValidationFailure` flag. Use with caution: the dependencies are then no longer guaranteed.
 - `allowPomValidationFailure` (default=false) allow a checksum mismatch of the project's POM, printing a warning instead of an error.
 - `allowMavenPluginValidationFailure` (default=false) allow validation failures in Maven plugins, their dependencies and build extensions, printing a warning instead of an error. Dependency validation still fails unless `allowDependencyValidationFailure` is also enabled.
-- `allowEnvironmentalValidationFailure` (default=true) allow validation failure of the environment, printing a warning instead of an error when the Maven version, Java version or OS differs. A new lockfile records `true`; lockfiles that 5.x generated may record `false`.
+- `allowEnvironmentalValidationFailure` (default=true) allow validation failure of the environment, printing a warning instead of an error when the Maven version, Java version or OS differs.
 - `includeEnvironment` (default=true) will include the environment metadata in the lockfile. This is useful if you want to have warnings when the environment changes.
 - `includeBoms` (default=true) controls whether BOM (bill of materials) POMs are included in the lockfile.
 - `allowBomValidationFailure` (default=false) allow BOM validation failures, printing a warning instead of an error.
@@ -262,9 +262,22 @@ Extended github actions example with all available options:
     # Defaults to 'chore: update lockfile'
     - commit-message: 'chore: update lockfile'
 
-    # Optional. Whether to include Maven plugins in the lockfile.
-    # Defaults to true.
-    - include-maven-plugins: true
+    # Optional. Each of these sets the plugin flag of the same name (see Command line Flags
+    #  above) on the goal it belongs to. The action only passes the ones that are set, so
+    #  otherwise the plugin's default or the value the lockfile records applies. The values
+    #  shown are the defaults for a new lockfile.
+    - include-maven-plugins: false
+    - include-environment: true
+    - include-boms: true
+    - include-parent-pom: true
+    - reduced: true
+    - checksum-mode: remote
+    - checksum-algorithm: SHA-256
+    - allow-dependency-validation-failure: false
+    - allow-pom-validation-failure: false
+    - allow-maven-plugin-validation-failure: false
+    - allow-bom-validation-failure: false
+    - allow-parent-pom-validation-failure: false
 
     # Optional. The name of the lockfile to generate/validate.
     # Defaults to 'lockfile.json'.
@@ -275,13 +288,14 @@ Extended github actions example with all available options:
     # Defaults to 'Lockfile.yml'
     - workflow-filename: 'Lockfile.yml'
 
-    # Optional. Allow environment validation failures (e.g. Maven version changes between
-    #  GitHub-hosted runner image updates) to produce a warning instead of failing the build.
-    #  Recommended when using GitHub-hosted runners where the exact Maven version is not pinned,
-    #  because runner image updates can change the Maven version and cause spurious failures.
-    #  See https://github.com/chains-project/maven-lockfile/issues/1583.
-    # Defaults to false.
-    - allow-environmental-validation-failure: false
+    # Optional. Let validate warn instead of fail when the Maven or Java version differs from
+    #  the one the lockfile records.
+    # Defaults to true, because GitHub-hosted runner images change these versions between runs:
+    #  image 20260518.149 moved Maven from 3.9.15 to 3.9.16
+    #  (https://github.com/chains-project/maven-lockfile/issues/1583), and images 20261116.202
+    #  and 20261122.9 ship different Temurin 17 builds
+    #  (https://github.com/chains-project/maven-lockfile/issues/1789).
+    - allow-environmental-validation-failure: true
 
     # Optional. EXPERIMENTAL - may change or be removed in any release without notice.
     #  Merge artifacts dynamically resolved during a real build (e.g. Surefire's
