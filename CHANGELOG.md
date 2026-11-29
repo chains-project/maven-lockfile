@@ -3041,3 +3041,21 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-1
+## Changelog
+
+## 🧰 Tasks
+- b2b62f4 chore: release version 6.0.0-beta-1
+- 6812ec0 chore: let Renovate update 5.x too (#1786)
+- cf63437 chore: push lockfile updates with the app token (#1784)
+- 760a185 chore: bump main to 6.0.0-SNAPSHOT (#1779)
+
+---
+- e97a85c :arrow_up:(deps): Update chains-project/maven-lockfile action to v5.19.1 (#1790)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()
