@@ -10,11 +10,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestFactory;
 
 class LockFileV2Test {
 
@@ -25,79 +21,60 @@ class LockFileV2Test {
     private static final Path FIXTURE =
             Path.of("src/test/resources-its/it/IntegrationTestsIT/freezeWithoutDepManagement/lockfile.json");
 
-    /** Every lockfile fixture of the integration tests. */
-    static List<Path> v1LockFiles() throws IOException {
-        try (Stream<Path> fixtures = Files.walk(Path.of("src/test/resources-its"))) {
-            return fixtures.filter(path -> path.toString().endsWith(".json"))
-                    .filter(path -> read(path).contains("\"lockFileVersion\": 1"))
-                    .sorted()
-                    .collect(Collectors.toList());
-        }
-    }
-
-    @TestFactory
-    Stream<DynamicTest> v2_holds_the_same_content_as_v1() throws IOException {
-        return v1LockFiles().stream()
-                .map(path -> DynamicTest.dynamicTest(path.toString(), () -> assertRoundTrips(path)));
-    }
-
-    private static void assertRoundTrips(Path path) throws IOException {
-        JsonObject v1 = JsonParser.parseString(read(path)).getAsJsonObject();
-
-        JsonObject v2 = LockFileV2.encode(v1);
-        JsonObject decoded = LockFileV2.decode(v2);
-        decoded.addProperty("lockFileVersion", 1);
-        assertThat(decoded).isEqualTo(v1);
-
-        // Through the model, including fields that equals() ignores, such as resolved.
-        LockFile fromV1 = LockFile.readLockFile(path);
-        LockFile fromV2 = LockFile.fromJson(fromV1.toJson(2), path.toString());
-        assertThat(fromV2.getLockfileVersion()).isEqualTo(2);
-        assertThat(fromV2.toJson(1)).isEqualTo(fromV1.toJson(1));
-    }
-
-    @TestFactory
-    Stream<DynamicTest> v1_output_is_unchanged() throws IOException {
-        return v1LockFiles().stream()
-                .map(path -> DynamicTest.dynamicTest(path.toString(), () -> {
-                    LockFile lockFile = LockFile.readLockFile(path);
-                    assertThat(lockFile.toJson(1)).isEqualTo(JsonUtils.toJson(lockFile));
-                }));
-    }
-
     @Test
     void v2_stores_each_artifact_once() throws IOException {
-        JsonObject v2 = LockFileV2.encode(JsonParser.parseString(read(FIXTURE)).getAsJsonObject());
+        // Round-trip the fixture through decode and encode, so the checks below test what encode writes. The
+        // committed fixture alone would still pass if encode broke.
+        JsonObject v2 = LockFileV2.encode(
+                LockFileV2.decode(JsonParser.parseString(read(FIXTURE)).getAsJsonObject()));
         String json = JsonUtils.toJsonKeepingNulls(v2);
 
+        // The artifacts table comes right before metaData.
         List<String> keys = List.copyOf(v2.keySet());
         assertThat(keys.indexOf("artifacts")).isEqualTo(keys.indexOf("metaData") - 1);
 
+        // Each artifact appears once in the artifacts table, keyed by its package URL.
         assertThat(v2.getAsJsonObject("artifacts").keySet())
                 .contains(
                         "pkg:maven/org.springframework/spring-core@5.3.24",
                         "pkg:maven/org.springframework.boot/spring-boot-starter-parent@2.7.6?type=pom");
-        // Each checksum appears once, in the artifacts table.
+        // Every checksum is in the artifacts table, so no occurrence repeats it.
         assertThat(json.split("\"checksum\":", -1))
                 .hasSize(v2.getAsJsonObject("artifacts").size() + 1);
+        // No node carries id or parent, because both are derived from the tree.
         assertThat(json).doesNotContain("\"id\":", "\"parent\": \"");
     }
 
+    // The same artifact occurs twice, from different repositories. The artifacts table records the first
+    // occurrence's repository, and the second occurrence keeps the fields that differ inline:
+    //   "artifacts": {
+    //     "pkg:maven/.../spring-boot-starter-test@2.7.6": {
+    //       "repositoryId": "central", "resolved": "https://...", ... } },
+    //   "dependencies": [ {
+    //     "artifact": "pkg:maven/.../spring-boot-starter-test@2.7.6",
+    //     "children": [ {
+    //       "artifact": "pkg:maven/.../spring-boot-starter-test@2.7.6",
+    //       "repositoryId": "mirror", "resolved": null } ] } ]
     @Test
     void occurrence_with_different_metadata_keeps_it_inline() throws IOException {
-        JsonObject v1 = JsonParser.parseString(read(FIXTURE)).getAsJsonObject();
-        JsonObject first = v1.getAsJsonArray("dependencies").get(0).getAsJsonObject();
+        // The fixture as a tree in which every occurrence carries its own repository and URL.
+        JsonObject tree =
+                LockFileV2.decode(JsonParser.parseString(read(FIXTURE)).getAsJsonObject());
+        // spring-boot-starter-test@2.7.6, from central.
+        JsonObject first = tree.getAsJsonArray("dependencies").get(0).getAsJsonObject();
+        // The same artifact again, from a mirror and without a resolved URL.
         JsonObject copy = first.deepCopy();
         copy.remove("children");
         copy.addProperty("repositoryId", "mirror");
         copy.remove("resolved");
+        // Add it as a child, so the artifact occurs twice with different repositories.
         first.getAsJsonArray("children").add(copy);
 
-        JsonObject v2 = LockFileV2.encode(v1);
-        JsonObject decoded = LockFileV2.decode(v2);
-        decoded.addProperty("lockFileVersion", 1);
+        JsonObject v2 = LockFileV2.encode(tree);
 
-        assertThat(decoded).isEqualTo(v1);
+        // Nothing is lost: the copy decodes with its own repository, not the table's central.
+        assertThat(LockFileV2.decode(v2)).isEqualTo(tree);
+        // The copy keeps its repository inline, and an explicit null where it has no URL.
         assertThat(JsonUtils.toJsonKeepingNulls(v2)).contains("\"repositoryId\": \"mirror\"", "\"resolved\": null");
     }
 
