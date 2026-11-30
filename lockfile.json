@@ -8,7 +8,7 @@
     "version": "5.19.2-SNAPSHOT",
     "relativePath": "pom.xml",
     "checksumAlgorithm": "SHA-256",
-    "checksum": "4a1be8df5ec69d8edcdd5e2f2a17f094e2799c1a356418e52241acd63bbdea4d"
+    "checksum": "acb191944eac90f8a73def2a8b27fa8bc9f37fafaa2add19bbcbde5600b3af0c"
   },
   "lockFileVersion": 1,
   "dependencies": [
@@ -34967,25 +34967,25 @@
         {
           "groupId": "org.apache.groovy",
           "artifactId": "groovy",
-          "version": "6.0.0",
+          "version": "6.0.1",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "6bcbec490ac1ade0dca6566dca9d02897cbb8fc31ee4008e950451aa83b1ac76",
+          "checksum": "108fbc6ea048cd71930a63fb169924a875f79cd818c5f341e0d803ab5c974180",
           "scope": "runtime",
-          "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/6.0.0/groovy-6.0.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/6.0.1/groovy-6.0.1.jar",
           "repositoryId": "central",
-          "selectedVersion": "6.0.0",
+          "selectedVersion": "6.0.1",
           "included": true,
-          "id": "org.apache.groovy:groovy:6.0.0",
+          "id": "org.apache.groovy:groovy:6.0.1",
           "children": [],
           "boms": [
             {
               "groupId": "org.apache.groovy",
               "artifactId": "groovy-bom",
-              "version": "6.0.0",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/6.0.0/groovy-bom-6.0.0.pom",
+              "version": "6.0.1",
+              "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/6.0.1/groovy-bom-6.0.1.pom",
               "repositoryId": "central",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "b87b5316806decf3aa00d1f80dc38180f72487066b8ea198bbf6c80727d48245"
+              "checksum": "57e73dfb11d6f550204987dd0b6546d6ddf92f9d6d22f99eefe02e82f35f3b1c"
             }
           ]
         },
