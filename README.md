@@ -98,7 +98,7 @@ Passing a flag to a goal it does not belong to, as a user property (`-D`) or in 
 - `skip` (`-Dskip=true`) will skip the execution of the plugin. This is useful if you would like to disable the plugin for a specific module.
 - `lockfileName` (`-DlockfileName=my-lockfile.json` default="lockfile.json") will set the name of the lockfile file to be generated/read.
 - `getConfigFromFile` will read the configuration of maven lockfile from the existing lockfile.
-- `lockfileVersion` (`-DlockfileVersion=2`, default=version of the existing lockfile, or 1) sets the format `generate` writes. Version 2 stores each artifact once; see [Lockfile version 2](#lockfile-version-2).
+- `lockfileVersion` (`-DlockfileVersion=2`, default=2) sets the format `generate` writes. Version 2 is the only format; see [Format](#format).
 - `hermetic` (`-Dhermetic=true`, default=false) **⚠️ Experimental:** its behaviour and the lockfile content it produces may change or be removed in any release without notice, so do not rely on it for production builds. It merges artifacts that were dynamically resolved during a real build - i.e. resolved imperatively at execution time rather than declared in any POM, such as Surefire's test-framework provider - into the lockfile. This requires two things: this plugin must also be registered as a Maven core extension (in `.mvn/extensions.xml`; `generate` creates/repairs this file automatically, but the *next* build is the first one that can capture anything), and a build that actually triggers the dynamic resolution (e.g. `mvn verify`) must run before `generate`/`validate`, in the same Maven session. Without both, `hermetic=true` is a no-op. See [`DynamicResolutionSpy`](/src/main/java/io/github/chains_project/maven_lockfile/recorder/DynamicResolutionSpy.java).
 
 For `:freeze` target:
@@ -114,149 +114,51 @@ mvn io.github.chains-project:maven-lockfile:generate -DlockfileName=my-lockfile.
 
 ## Format
 
-An example lockfile is shown below. Note that large parts of it has been minimzed to `{...}` for readability.
+A lockfile is shown below. Large parts have been minimized to `{...}` for readability.
 For a full example, see the [lockfile.json](/lockfile.json) file in this repository.
+
+Each artifact's coordinates, checksum and repository are stored once in the top-level `artifacts` table, keyed by [package URL](https://github.com/package-url/purl-spec). Every occurrence in `pom`, `dependencies`, `mavenPlugins`, `mavenExtensions`, `boms` and the POM trees refers to its entry through `artifact` and keeps only what belongs to that occurrence, such as `scope`, `selectedVersion`, `included`, `parentPom` and `children`. A node's `id` and `parent` are left out because they follow from its coordinates and its place in the tree.
 ```json
 {
   "artifactId": "single-dependency",
   "groupId": "com.mycompany.app",
   "version": "1",
   "pom": {
-    "groupId": "com.mycompany.app",
-    "artifactId": "single-dependency",
-    "version": "1",
-    "relativePath": "pom.xml",
-    "checksumAlgorithm": "SHA-256",
-    "checksum": "2152cc00c16d72fbf9430e6a95a56e9edf0180a500155490bf33a7349df75a1b"
+    "artifact": "pkg:maven/com.mycompany.app/single-dependency@1?type=pom",
+    "relativePath": "pom.xml"
   },
-  "lockFileVersion": 1,
+  "lockFileVersion": 2,
   "dependencies": [
     {
-      "groupId": "fr.inria.gforge.spoon",
-      "artifactId": "spoon-core",
-      "version": "10.3.0",
-      "checksumAlgorithm": "SHA-256",
-      "checksum": "37a43de039cf9a6701777106e3c5921e7131e5417fa707709abf791d3d8d9174",
-      "scope": "compile",
-      "resolved": "https://repo.maven.apache.org/maven2/fr/inria/gforge/spoon/spoon-core/10.3.0/spoon-core-10.3.0.jar",
-      "repositoryId": "central",
-      "selectedVersion": "10.3.0",
+      "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.9.2",
+      "scope": "test",
+      "selectedVersion": "5.9.2",
       "included": true,
-      "id": "fr.inria.gforge.spoon:spoon-core:10.3.0",
-      "children": [
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-databind",
-          "version": "2.14.2",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "501d3abce4d18dcc381058ec593c5b94477906bba6efbac14dae40a642f77424",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.14.2/jackson-databind-2.14.2.jar",
-          "repositoryId": "central",
-          "selectedVersion": "2.14.2",
-          "included": true,
-          "id": "com.fasterxml.jackson.core:jackson-databind:2.14.2",
-          "parent": "fr.inria.gforge.spoon:spoon-core:10.3.0",
-          "children": [
-            {
-              "groupId": "com.fasterxml.jackson.core",
-              "artifactId": "jackson-annotations",
-              "version": "2.14.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "2c6869d505cf60dc066734b7d50339f975bd3adc635e26a78abb71acb4473c0d",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.14.2/jackson-annotations-2.14.2.jar",
-              "repositoryId": "central",
-              "selectedVersion": "2.14.2",
-              "included": true,
-              "id": "com.fasterxml.jackson.core:jackson-annotations:2.14.2",
-              "parent": "com.fasterxml.jackson.core:jackson-databind:2.14.2",
-              "children": []
-            },
-            {
-              "groupId": "com.fasterxml.jackson.core",
-              "artifactId": "jackson-core",
-              "version": "2.14.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "b5d37a77c88277b97e3593c8740925216c06df8e4172bbde058528df04ad3e7a",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.14.2/jackson-core-2.14.2.jar",
-              "repositoryId": "central",
-              "selectedVersion": "2.14.2",
-              "included": true,
-              "id": "com.fasterxml.jackson.core:jackson-core:2.14.2",
-              "parent": "com.fasterxml.jackson.core:jackson-databind:2.14.2",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "com.martiansoftware",
-          "artifactId": "jsap",
-          "version": "2.1",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "331746fa62cfbc3368260c5a2e660936ad11be612308c120a044e120361d474e",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/martiansoftware/jsap/2.1/jsap-2.1.jar",
-          "repositoryId": "central",
-          "selectedVersion": "2.1",
-          "included": true,
-          "id": "com.martiansoftware:jsap:2.1",
-          "parent": "fr.inria.gforge.spoon:spoon-core:10.3.0",
-          "children": []
-        },
-        {...}
-      ]
+      "children": [{...}],
+      "boms": [{ "artifact": "pkg:maven/org.junit/junit-bom@5.9.2?type=pom" }]
     }
   ],
-  "mavenPlugins": [
-    {
-      "groupId": "org.apache.maven.plugins",
-      "artifactId": "maven-clean-plugin",
-      "version": "3.2.0",
+  "mavenPlugins": [{...}],
+  "artifacts": {
+    "pkg:maven/com.mycompany.app/single-dependency@1?type=pom": {
+      "groupId": "com.mycompany.app",
+      "artifactId": "single-dependency",
+      "version": "1",
+      "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "b657bef2e1eb11e029a70cd688bde6adad29e4e99dacb18516bf651ecca32435",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/3.2.0/maven-clean-plugin-3.2.0.jar",
-      "repositoryId": "central",
-      "dependencies": [
-        {
-          "groupId": "org.apache.maven",
-          "artifactId": "maven-core",
-          "version": "3.2.5",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "4f1a0af8997e1daf778b91c5ae9e973f92df699439d909fdec7fc6055c09de12",
-          "scope": "provided",
-          "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-core/3.2.5/maven-core-3.2.5.jar",
-          "repositoryId": "central",
-          "selectedVersion": "3.2.5",
-          "included": true,
-          "id": "org.apache.maven:maven-core:3.2.5",
-          "children": [
-            {
-              "groupId": "org.apache.maven",
-              "artifactId": "maven-aether-provider",
-              "version": "3.2.5",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "703944b922d5351aad53b842f7dd38439b7213425f13c6c7f034b8b699b7d578",
-              "scope": "provided",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-aether-provider/3.2.5/maven-aether-provider-3.2.5.jar",
-              "repositoryId": "central",
-              "selectedVersion": "3.2.5",
-              "included": true,
-              "id": "org.apache.maven:maven-aether-provider:3.2.5",
-              "parent": "org.apache.maven:maven-core:3.2.5",
-              "children": [
-                {...}
-              ]
-            },
-            {...}
-          ]
-        },
-        {...}
-      ]
+      "checksum": "2152cc00c16d72fbf9430e6a95a56e9edf0180a500155490bf33a7349df75a1b"
     },
-    {...}
-  ],
+    "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.9.2": {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-api",
+      "version": "5.9.2",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f767a170f97127b0ad3582bf3358eabbbbe981d9f96411853e629d9276926fd5",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.9.2/junit-jupiter-api-5.9.2.jar",
+      "repositoryId": "central"
+    },
+    ...
+  },
   "metaData": {
     "environment": {
       "osName": "Linux",
@@ -271,7 +173,7 @@ For a full example, see the [lockfile.json](/lockfile.json) file in this reposit
       "allowEnvironmentalValidationFailure": false,
       "includeEnvironment": true,
       "reduced": false,
-      "mavenLockfileVersion": "5.14.1-beta-1",
+      "mavenLockfileVersion": "6.0.0",
       "mavenLockfileChecksum": "2567930670c8da5bda8739f2fbd6509f1af9eeddf13397209fe01f72e22eb66a",
       "checksumMode": "remote",
       "checksumAlgorithm": "SHA-256"
@@ -279,6 +181,8 @@ For a full example, see the [lockfile.json](/lockfile.json) file in this reposit
   }
 }
 ```
+If one occurrence of an artifact has a different checksum or repository than its entry, that occurrence keeps the differing fields inline.
+
 This is close to the format of the lock file in the npm package-lock.json file.
 We made some java-specific changes to the format, e.g., we added the `groupId` field.
 
@@ -289,42 +193,10 @@ In case the artifact url cannot be resolved or the checksum cannot be calculated
 For each artifact, we store the hashes of all transitive dependencies in the `children` field.
 This allows us to validate the integrity of the transitive dependencies as well.
 
-### Lockfile version 2
+A release rejects a lockfile with a newer `lockFileVersion` and asks you to upgrade.
 
-`generate -DlockfileVersion=2` writes the same content in a smaller format: each artifact's coordinates, checksum and repository are stored once in a top-level `artifacts` table, keyed by [package URL](https://github.com/package-url/purl-spec). Every occurrence in `dependencies`, `mavenPlugins`, `mavenExtensions`, `boms` and the POM trees refers to its entry through `artifact` and keeps only what belongs to that occurrence, such as `scope`, `selectedVersion`, `included`, `parentPom` and `children`. A node's `id` and `parent` are left out because they follow from its coordinates and its place in the tree.
-```json
-{
-  "lockFileVersion": 2,
-  "dependencies": [
-    {
-      "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.9.2",
-      "scope": "test",
-      "selectedVersion": "5.9.2",
-      "included": true,
-      "children": [{...}],
-      "boms": [{ "artifact": "pkg:maven/org.junit/junit-bom@5.9.2?type=pom" }]
-    }
-  ],
-  "artifacts": {
-    "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.9.2": {
-      "groupId": "org.junit.jupiter",
-      "artifactId": "junit-jupiter-api",
-      "version": "5.9.2",
-      "checksumAlgorithm": "SHA-256",
-      "checksum": "f767a170f97127b0ad3582bf3358eabbbbe981d9f96411853e629d9276926fd5",
-      "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.9.2/junit-jupiter-api-5.9.2.jar",
-      "repositoryId": "central"
-    },
-    ...
-  },
-  "metaData": {...}
-}
-```
-If one occurrence of an artifact has a different checksum or repository than its entry, that occurrence keeps the differing fields inline.
-
-`validate` and `freeze` read both versions. `generate` keeps the version of the existing lockfile unless `lockfileVersion` is given, so regenerating, e.g. with the GitHub Action, does not switch formats. Older releases cannot read version 2 and fail validation with missing dependencies. Releases that support it reject any newer `lockFileVersion` and ask you to upgrade.
-
-6.0.0 will not read version 1 ([#1732](https://github.com/chains-project/maven-lockfile/issues/1732)). Switch with `generate -DlockfileVersion=2`.
+> [!NOTE]
+> The 5.x branch still supports `lockFileVersion` 1, but reading and writing version 1 is not recommended, as it will be removed in the future.
 
 
 ## GithubAction
