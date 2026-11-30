@@ -95,8 +95,19 @@ class LockFileV2Test {
         assertThatThrownBy(() -> LockFile.fromJson(json, "lockfile.json"))
                 .isInstanceOf(LockFileFormatException.class)
                 .hasMessage("lockfile.json has lockFileVersion 3, but this release of maven-lockfile only reads"
-                        + " lockFileVersion 1 to 2. Upgrade maven-lockfile to at least 7.0.0, the release that"
+                        + " lockFileVersion 2. Upgrade maven-lockfile to at least 7.0.0, the release that"
                         + " generated it.");
+    }
+
+    @Test
+    void lockfile_version_1_is_rejected() {
+        // contract: 6.0.0 refuses version 1, including a lockfile that records no version.
+        for (String json : List.of("{\"lockFileVersion\": 1}", "{}")) {
+            assertThatThrownBy(() -> LockFile.fromJson(json, "lockfile.json"))
+                    .isInstanceOf(LockFileFormatException.class)
+                    .hasMessageStartingWith(
+                            "lockfile.json has lockFileVersion 1, which maven-lockfile 6 no longer reads.");
+        }
     }
 
     @Test
