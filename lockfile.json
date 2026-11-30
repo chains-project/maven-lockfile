@@ -15036,14 +15036,14 @@
           "boms": []
         },
         {
-          "artifact": "pkg:maven/org.apache.groovy/groovy@6.0.0",
+          "artifact": "pkg:maven/org.apache.groovy/groovy@6.0.1",
           "scope": "runtime",
-          "selectedVersion": "6.0.0",
+          "selectedVersion": "6.0.1",
           "included": true,
           "children": [],
           "boms": [
             {
-              "artifact": "pkg:maven/org.apache.groovy/groovy-bom@6.0.0?type=pom"
+              "artifact": "pkg:maven/org.apache.groovy/groovy-bom@6.0.1?type=pom"
             }
           ]
         },
@@ -17524,7 +17524,7 @@
       "version": "6.0.0-SNAPSHOT",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "c2e9cee2a79182fb8aca4d41f03385fea37045ff67a5161ad07c6053d907b597"
+      "checksum": "ec2ae423a81756655d597c52da968aefa86f89730dd12d73dd2923a9ecabbed0"
     },
     "pkg:maven/io.github.erdtman/java-json-canonicalization@1.1": {
       "groupId": "io.github.erdtman",
@@ -18142,23 +18142,23 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/4.0.27/groovy-bom-4.0.27.pom",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.groovy/groovy-bom@6.0.0?type=pom": {
+    "pkg:maven/org.apache.groovy/groovy-bom@6.0.1?type=pom": {
       "groupId": "org.apache.groovy",
       "artifactId": "groovy-bom",
-      "version": "6.0.0",
+      "version": "6.0.1",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "b87b5316806decf3aa00d1f80dc38180f72487066b8ea198bbf6c80727d48245",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/6.0.0/groovy-bom-6.0.0.pom",
+      "checksum": "57e73dfb11d6f550204987dd0b6546d6ddf92f9d6d22f99eefe02e82f35f3b1c",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-bom/6.0.1/groovy-bom-6.0.1.pom",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.groovy/groovy@6.0.0": {
+    "pkg:maven/org.apache.groovy/groovy@6.0.1": {
       "groupId": "org.apache.groovy",
       "artifactId": "groovy",
-      "version": "6.0.0",
+      "version": "6.0.1",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "6bcbec490ac1ade0dca6566dca9d02897cbb8fc31ee4008e950451aa83b1ac76",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/6.0.0/groovy-6.0.0.jar",
+      "checksum": "108fbc6ea048cd71930a63fb169924a875f79cd818c5f341e0d803ab5c974180",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy/6.0.1/groovy-6.0.1.jar",
       "repositoryId": "central"
     },
     "pkg:maven/org.apache.httpcomponents.client5/httpclient5-parent@5.3.1?type=pom": {
