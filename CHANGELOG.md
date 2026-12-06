@@ -3041,3 +3041,23 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-2
+## Changelog
+
+## 🚀 Features
+- 0edc9cf feat!: rename allowValidationFailure (#1792)
+
+## 🧰 Tasks
+- 8ce8222 chore: release version 6.0.0-beta-2
+- 28548c2 chore: convert lockfile.json to version 2 (#1791)
+
+---
+- eb0d24c :arrow_up:(deps): Update step-security/harden-runner action to v2.24.0 (#1802)
+- 20c861e :arrow_up:(deps): Update dependency org.apache.groovy:groovy to v6.0.1 (#1800)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()
