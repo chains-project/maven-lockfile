@@ -8,7 +8,7 @@
     "version": "5.19.2-SNAPSHOT",
     "relativePath": "pom.xml",
     "checksumAlgorithm": "SHA-256",
-    "checksum": "2009915d7db9cf9eb740b13ade7d2f44c5493f5e1b9f1b5d127ba5eb06757e89"
+    "checksum": "0df95f23ade1e69c85da9850395479749454adb29ae959b1a2692ca5c60a4053"
   },
   "lockFileVersion": 1,
   "dependencies": [
@@ -5460,20 +5460,20 @@
     {
       "groupId": "org.codehaus.plexus",
       "artifactId": "plexus-xml",
-      "version": "4.2.1",
+      "version": "4.2.2",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "5a14132025a5fdf344db433a4d1e308ca353b816db6806d7e11067e0707a58ec",
+      "checksum": "53b84f8f7441093e13d3b2cbc3d0935048e7cc9a264ae68ea9130c7d8b5f3b7e",
       "scope": "provided",
-      "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/4.2.1/plexus-xml-4.2.1.jar",
+      "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/4.2.2/plexus-xml-4.2.2.jar",
       "repositoryId": "central",
       "parentPom": {
         "groupId": "org.codehaus.plexus",
         "artifactId": "plexus",
-        "version": "27",
-        "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+        "version": "28",
+        "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
         "repositoryId": "central",
         "checksumAlgorithm": "SHA-256",
-        "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+        "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
         "boms": [
           {
             "groupId": "org.junit",
@@ -5486,9 +5486,9 @@
           }
         ]
       },
-      "selectedVersion": "4.2.1",
+      "selectedVersion": "4.2.2",
       "included": true,
-      "id": "org.codehaus.plexus:plexus-xml:4.2.1",
+      "id": "org.codehaus.plexus:plexus-xml:4.2.2",
       "children": [
         {
           "groupId": "org.apache.maven",
@@ -5569,7 +5569,7 @@
           "selectedVersion": "4.0.0-rc-7",
           "included": true,
           "id": "org.apache.maven:maven-api-xml:4.0.0-rc-7",
-          "parent": "org.codehaus.plexus:plexus-xml:4.2.1",
+          "parent": "org.codehaus.plexus:plexus-xml:4.2.2",
           "children": [
             {
               "groupId": "org.apache.maven",
@@ -5736,7 +5736,7 @@
           "selectedVersion": "4.0.0-rc-7",
           "included": true,
           "id": "org.apache.maven:maven-xml:4.0.0-rc-7",
-          "parent": "org.codehaus.plexus:plexus-xml:4.2.1",
+          "parent": "org.codehaus.plexus:plexus-xml:4.2.2",
           "children": [
             {
               "groupId": "com.fasterxml.woodstox",
