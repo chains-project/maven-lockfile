@@ -8,7 +8,7 @@
     "version": "5.19.2-SNAPSHOT",
     "relativePath": "pom.xml",
     "checksumAlgorithm": "SHA-256",
-    "checksum": "acb191944eac90f8a73def2a8b27fa8bc9f37fafaa2add19bbcbde5600b3af0c"
+    "checksum": "2009915d7db9cf9eb740b13ade7d2f44c5493f5e1b9f1b5d127ba5eb06757e89"
   },
   "lockFileVersion": 1,
   "dependencies": [
@@ -1003,20 +1003,20 @@
         {
           "groupId": "org.codehaus.plexus",
           "artifactId": "plexus-utils",
-          "version": "4.2.0",
+          "version": "4.3.0",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+          "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
           "scope": "provided",
-          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
           "repositoryId": "central",
           "parentPom": {
             "groupId": "org.codehaus.plexus",
             "artifactId": "plexus",
-            "version": "27",
-            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+            "version": "28",
+            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+            "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
             "boms": [
               {
                 "groupId": "org.junit",
@@ -1029,9 +1029,9 @@
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
-          "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+          "id": "org.codehaus.plexus:plexus-utils:4.3.0",
           "parent": "org.apache.maven:maven-artifact:3.9.11",
           "children": [],
           "boms": []
@@ -1596,20 +1596,20 @@
             {
               "groupId": "org.codehaus.plexus",
               "artifactId": "plexus-utils",
-              "version": "4.2.0",
+              "version": "4.3.0",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+              "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
               "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
               "repositoryId": "central",
               "parentPom": {
                 "groupId": "org.codehaus.plexus",
                 "artifactId": "plexus",
-                "version": "27",
-                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                "version": "28",
+                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                 "repositoryId": "central",
                 "checksumAlgorithm": "SHA-256",
-                "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                 "boms": [
                   {
                     "groupId": "org.junit",
@@ -1622,9 +1622,9 @@
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
-              "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+              "id": "org.codehaus.plexus:plexus-utils:4.3.0",
               "parent": "org.apache.maven.wagon:wagon-provider-api:3.5.3",
               "children": [],
               "boms": []
@@ -1694,20 +1694,20 @@
         {
           "groupId": "org.codehaus.plexus",
           "artifactId": "plexus-utils",
-          "version": "4.2.0",
+          "version": "4.3.0",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+          "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
           "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
           "repositoryId": "central",
           "parentPom": {
             "groupId": "org.codehaus.plexus",
             "artifactId": "plexus",
-            "version": "27",
-            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+            "version": "28",
+            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+            "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
             "boms": [
               {
                 "groupId": "org.junit",
@@ -1720,9 +1720,9 @@
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
-          "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+          "id": "org.codehaus.plexus:plexus-utils:4.3.0",
           "parent": "org.apache.maven:maven-compat:3.9.6",
           "children": [],
           "boms": []
@@ -2541,20 +2541,20 @@
             {
               "groupId": "org.codehaus.plexus",
               "artifactId": "plexus-utils",
-              "version": "4.2.0",
+              "version": "4.3.0",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+              "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
               "scope": "provided",
-              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
               "repositoryId": "central",
               "parentPom": {
                 "groupId": "org.codehaus.plexus",
                 "artifactId": "plexus",
-                "version": "27",
-                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                "version": "28",
+                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                 "repositoryId": "central",
                 "checksumAlgorithm": "SHA-256",
-                "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                 "boms": [
                   {
                     "groupId": "org.junit",
@@ -2567,9 +2567,9 @@
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
-              "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+              "id": "org.codehaus.plexus:plexus-utils:4.3.0",
               "parent": "org.apache.maven:maven-repository-metadata:3.9.11",
               "children": [],
               "boms": []
@@ -3026,20 +3026,20 @@
             {
               "groupId": "org.codehaus.plexus",
               "artifactId": "plexus-utils",
-              "version": "4.2.0",
+              "version": "4.3.0",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+              "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
               "scope": "provided",
-              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
               "repositoryId": "central",
               "parentPom": {
                 "groupId": "org.codehaus.plexus",
                 "artifactId": "plexus",
-                "version": "27",
-                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                "version": "28",
+                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                 "repositoryId": "central",
                 "checksumAlgorithm": "SHA-256",
-                "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                 "boms": [
                   {
                     "groupId": "org.junit",
@@ -3052,9 +3052,9 @@
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
-              "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+              "id": "org.codehaus.plexus:plexus-utils:4.3.0",
               "parent": "org.apache.maven:maven-resolver-provider:3.9.11",
               "children": [],
               "boms": []
@@ -3117,20 +3117,20 @@
             {
               "groupId": "org.codehaus.plexus",
               "artifactId": "plexus-utils",
-              "version": "4.2.0",
+              "version": "4.3.0",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+              "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
               "scope": "provided",
-              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
               "repositoryId": "central",
               "parentPom": {
                 "groupId": "org.codehaus.plexus",
                 "artifactId": "plexus",
-                "version": "27",
-                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                "version": "28",
+                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                 "repositoryId": "central",
                 "checksumAlgorithm": "SHA-256",
-                "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                 "boms": [
                   {
                     "groupId": "org.junit",
@@ -3143,9 +3143,9 @@
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
-              "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+              "id": "org.codehaus.plexus:plexus-utils:4.3.0",
               "parent": "org.apache.maven:maven-settings:3.9.11",
               "children": [],
               "boms": []
@@ -3449,20 +3449,20 @@
                 {
                   "groupId": "org.codehaus.plexus",
                   "artifactId": "plexus-utils",
-                  "version": "4.2.0",
+                  "version": "4.3.0",
                   "checksumAlgorithm": "SHA-256",
-                  "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+                  "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
                   "scope": "provided",
-                  "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+                  "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
                   "repositoryId": "central",
                   "parentPom": {
                     "groupId": "org.codehaus.plexus",
                     "artifactId": "plexus",
-                    "version": "27",
-                    "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                    "version": "28",
+                    "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                     "repositoryId": "central",
                     "checksumAlgorithm": "SHA-256",
-                    "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                    "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                     "boms": [
                       {
                         "groupId": "org.junit",
@@ -3475,9 +3475,9 @@
                       }
                     ]
                   },
-                  "selectedVersion": "4.2.0",
+                  "selectedVersion": "4.3.0",
                   "included": false,
-                  "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+                  "id": "org.codehaus.plexus:plexus-utils:4.3.0",
                   "parent": "org.codehaus.plexus:plexus-sec-dispatcher:2.0",
                   "children": [],
                   "boms": []
@@ -3488,20 +3488,20 @@
             {
               "groupId": "org.codehaus.plexus",
               "artifactId": "plexus-utils",
-              "version": "4.2.0",
+              "version": "4.3.0",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+              "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
               "scope": "provided",
-              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
               "repositoryId": "central",
               "parentPom": {
                 "groupId": "org.codehaus.plexus",
                 "artifactId": "plexus",
-                "version": "27",
-                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                "version": "28",
+                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                 "repositoryId": "central",
                 "checksumAlgorithm": "SHA-256",
-                "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                 "boms": [
                   {
                     "groupId": "org.junit",
@@ -3514,9 +3514,9 @@
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
-              "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+              "id": "org.codehaus.plexus:plexus-utils:4.3.0",
               "parent": "org.apache.maven:maven-settings-builder:3.9.11",
               "children": [],
               "boms": []
@@ -4307,20 +4307,20 @@
         {
           "groupId": "org.codehaus.plexus",
           "artifactId": "plexus-utils",
-          "version": "4.2.0",
+          "version": "4.3.0",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+          "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
           "scope": "provided",
-          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
           "repositoryId": "central",
           "parentPom": {
             "groupId": "org.codehaus.plexus",
             "artifactId": "plexus",
-            "version": "27",
-            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+            "version": "28",
+            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+            "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
             "boms": [
               {
                 "groupId": "org.junit",
@@ -4333,9 +4333,9 @@
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
-          "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+          "id": "org.codehaus.plexus:plexus-utils:4.3.0",
           "parent": "org.apache.maven:maven-core:3.9.11",
           "children": [],
           "boms": []
@@ -4545,20 +4545,20 @@
         {
           "groupId": "org.codehaus.plexus",
           "artifactId": "plexus-utils",
-          "version": "4.2.0",
+          "version": "4.3.0",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+          "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
           "scope": "provided",
-          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
           "repositoryId": "central",
           "parentPom": {
             "groupId": "org.codehaus.plexus",
             "artifactId": "plexus",
-            "version": "27",
-            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+            "version": "28",
+            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+            "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
             "boms": [
               {
                 "groupId": "org.junit",
@@ -4571,9 +4571,9 @@
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
-          "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+          "id": "org.codehaus.plexus:plexus-utils:4.3.0",
           "parent": "org.apache.maven:maven-model:3.9.11",
           "children": [],
           "boms": []
@@ -4779,20 +4779,20 @@
         {
           "groupId": "org.codehaus.plexus",
           "artifactId": "plexus-utils",
-          "version": "4.2.0",
+          "version": "4.3.0",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+          "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
           "scope": "provided",
-          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
           "repositoryId": "central",
           "parentPom": {
             "groupId": "org.codehaus.plexus",
             "artifactId": "plexus",
-            "version": "27",
-            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+            "version": "28",
+            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+            "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
             "boms": [
               {
                 "groupId": "org.junit",
@@ -4805,9 +4805,9 @@
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": true,
-          "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+          "id": "org.codehaus.plexus:plexus-utils:4.3.0",
           "parent": "org.apache.maven:maven-plugin-api:3.9.11",
           "children": [],
           "boms": []
@@ -4908,20 +4908,20 @@
             {
               "groupId": "org.codehaus.plexus",
               "artifactId": "plexus-utils",
-              "version": "4.2.0",
+              "version": "4.3.0",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+              "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
               "scope": "provided",
-              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+              "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
               "repositoryId": "central",
               "parentPom": {
                 "groupId": "org.codehaus.plexus",
                 "artifactId": "plexus",
-                "version": "27",
-                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+                "version": "28",
+                "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
                 "repositoryId": "central",
                 "checksumAlgorithm": "SHA-256",
-                "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+                "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
                 "boms": [
                   {
                     "groupId": "org.junit",
@@ -4934,9 +4934,9 @@
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
-              "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+              "id": "org.codehaus.plexus:plexus-utils:4.3.0",
               "parent": "org.eclipse.sisu:org.eclipse.sisu.plexus:0.9.0.M4",
               "children": [],
               "boms": []
@@ -4979,20 +4979,20 @@
         {
           "groupId": "org.codehaus.plexus",
           "artifactId": "plexus-utils",
-          "version": "4.2.0",
+          "version": "4.3.0",
           "checksumAlgorithm": "SHA-256",
-          "checksum": "67a4240e08284c7514bf1e34de349125dfce7a3d1f51aaab32010d5b61df5068",
+          "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
           "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
+          "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
           "repositoryId": "central",
           "parentPom": {
             "groupId": "org.codehaus.plexus",
             "artifactId": "plexus",
-            "version": "27",
-            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+            "version": "28",
+            "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
+            "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
             "boms": [
               {
                 "groupId": "org.junit",
@@ -5005,9 +5005,9 @@
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
-          "id": "org.codehaus.plexus:plexus-utils:4.2.0",
+          "id": "org.codehaus.plexus:plexus-utils:4.3.0",
           "parent": "org.apache.maven.plugin-testing:maven-plugin-testing-harness:4.0.0-beta-4",
           "children": [],
           "boms": []
