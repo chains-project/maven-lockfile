@@ -3041,3 +3041,37 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-3
+## Changelog
+
+## 🚀 Features
+- 5a0e74a feat: give the Action an input for every parameter (#1799)
+- fd58047 feat!: switch to the 6.0.0 defaults (#1798)
+- ad7d101 feat!: drop the 5.x validation fallbacks (#1797)
+- db8c247 feat!: read and write lockfile version 2 only (#1796)
+- d75c264 feat!: declare each parameter on its own goal (#1794)
+- 66f0045 feat!: plugin flags also cover build extensions (#1793)
+
+## 🔄️ Changes
+- 427b653 refactor: give every check a FeatureConfig (#1809)
+
+## 🧪 Tests
+- 551d997 test: convert the fixtures to lockfile version 2 (#1795)
+
+## 🧰 Tasks
+- d2249d7 chore: release version 6.0.0-beta-3
+- ce11127 chore: remove the 6.0.0 deprecation warnings (#1808)
+
+## 📝 Documentation
+- 283208f docs: state each flag's default in the README (#1810)
+
+---
+- 68f1573 :arrow_up:(deps): Update dependency org.codehaus.plexus:plexus-xml to v4.2.2 (#1804)
+- 832cec2 :arrow_up:(deps): Update dependency org.codehaus.plexus:plexus-utils to v4.3.0 (#1805)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()
