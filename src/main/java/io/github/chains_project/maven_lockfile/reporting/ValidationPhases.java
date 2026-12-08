@@ -74,7 +74,7 @@ public final class ValidationPhases {
 
         @Override
         public boolean isWarn(Config config) {
-            return config.getOnPomValidationFailure() == ValidationPolicy.Warn;
+            return config.pom().getOnFailure() == ValidationPolicy.Warn;
         }
     }
 
@@ -109,7 +109,7 @@ public final class ValidationPhases {
 
         @Override
         public boolean isWarn(Config config) {
-            return config.getOnDependencyValidationFailure() == ValidationPolicy.Warn;
+            return config.dependencies().getOnFailure() == ValidationPolicy.Warn;
         }
     }
 

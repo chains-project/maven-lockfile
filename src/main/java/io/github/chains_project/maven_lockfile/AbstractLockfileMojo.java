@@ -152,16 +152,16 @@ public abstract class AbstractLockfileMojo extends AbstractMojo {
         // New lockfiles include every feature and fail on its mismatches, unless a flag says otherwise.
         FeatureConfig defaults = new FeatureConfig(true, ValidationPolicy.Error);
         return new Config(
+                merge(defaults, null, allowDependencyValidationFailure),
+                merge(defaults, null, allowPomValidationFailure),
                 merge(defaults, includeMavenPlugins, allowMavenPluginValidationFailure),
-                merge(ValidationPolicy.Error, allowDependencyValidationFailure),
                 merge(defaults, includeEnvironment, allowEnvironmentalValidationFailure),
-                merge(ValidationPolicy.Error, allowPomValidationFailure),
+                merge(defaults, includeBoms, allowBomValidationFailure),
+                merge(defaults, includeParentPom, allowParentPomValidationFailure),
                 reductionState,
                 mojo.getPlugin().getVersion(),
                 chosenChecksumMode,
                 chosenChecksumAlgorithm,
-                merge(defaults, includeBoms, allowBomValidationFailure),
-                merge(defaults, includeParentPom, allowParentPomValidationFailure),
                 hermeticInclusion);
     }
 
@@ -191,16 +191,16 @@ public abstract class AbstractLockfileMojo extends AbstractMojo {
                 ? (hermetic ? Config.HermeticInclusion.Include : Config.HermeticInclusion.Exclude)
                 : base.getHermeticInclusion();
         return new Config(
+                merge(base.dependencies(), null, allowDependencyValidationFailure),
+                merge(base.pom(), null, allowPomValidationFailure),
                 merge(base.mavenPlugins(), includeMavenPlugins, allowMavenPluginValidationFailure),
-                merge(base.getOnDependencyValidationFailure(), allowDependencyValidationFailure),
                 merge(base.environment(), includeEnvironment, allowEnvironmentalValidationFailure),
-                merge(base.getOnPomValidationFailure(), allowPomValidationFailure),
+                merge(base.boms(), includeBoms, allowBomValidationFailure),
+                merge(base.parentPom(), includeParentPom, allowParentPomValidationFailure),
                 base.getReductionState(),
                 base.getMavenLockfileVersion(),
                 chosenChecksumMode,
                 chosenChecksumAlgorithm,
-                merge(base.boms(), includeBoms, allowBomValidationFailure),
-                merge(base.parentPom(), includeParentPom, allowParentPomValidationFailure),
                 hermeticInclusion);
     }
 

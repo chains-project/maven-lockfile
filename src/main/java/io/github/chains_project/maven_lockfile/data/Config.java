@@ -22,22 +22,23 @@ public class Config {
     private final boolean allowParentPomValidationFailure;
     private final boolean hermetic;
 
+    /** The lockfile always records {@code dependencies} and {@code pom}, so only their policy is used. */
     public Config(
+            FeatureConfig dependencies,
+            FeatureConfig pom,
             FeatureConfig mavenPlugins,
-            ValidationPolicy onDependencyValidationFailure,
             FeatureConfig environment,
-            ValidationPolicy onPomValidationFailure,
+            FeatureConfig boms,
+            FeatureConfig parentPom,
             ReductionState reduced,
             String mavenLockfileVersion,
             ChecksumModes checksumMode,
             String checksumAlgorithm,
-            FeatureConfig boms,
-            FeatureConfig parentPom,
             HermeticInclusion hermetic) {
+        this.allowDependencyValidationFailure = dependencies.getOnFailure() == ValidationPolicy.Warn;
+        this.allowPomValidationFailure = pom.getOnFailure() == ValidationPolicy.Warn;
         this.includeMavenPlugins = mavenPlugins.isIncluded();
         this.allowMavenPluginValidationFailure = mavenPlugins.getOnFailure() == ValidationPolicy.Warn;
-        this.allowDependencyValidationFailure = onDependencyValidationFailure == ValidationPolicy.Warn;
-        this.allowPomValidationFailure = onPomValidationFailure == ValidationPolicy.Warn;
         this.includeEnvironment = environment.isIncluded();
         this.allowEnvironmentalValidationFailure = environment.getOnFailure() == ValidationPolicy.Warn;
         this.reduced = reduced.equals(ReductionState.Reduced);
@@ -73,6 +74,14 @@ public class Config {
         return new FeatureConfig(include, ValidationPolicy.of(allowFailure));
     }
 
+    public FeatureConfig dependencies() {
+        return feature(true, allowDependencyValidationFailure);
+    }
+
+    public FeatureConfig pom() {
+        return feature(true, allowPomValidationFailure);
+    }
+
     public FeatureConfig mavenPlugins() {
         return feature(includeMavenPlugins, allowMavenPluginValidationFailure);
     }
@@ -89,13 +98,6 @@ public class Config {
         return feature(includeParentPom, allowParentPomValidationFailure);
     }
 
-    public ValidationPolicy getOnDependencyValidationFailure() {
-        return ValidationPolicy.of(allowDependencyValidationFailure);
-    }
-
-    public ValidationPolicy getOnPomValidationFailure() {
-        return ValidationPolicy.of(allowPomValidationFailure);
-    }
     /**
      * @return the reduced
      */
