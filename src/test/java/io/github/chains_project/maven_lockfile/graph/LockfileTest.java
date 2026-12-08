@@ -29,15 +29,15 @@ public class LockfileTest {
                 new Environment("os", "mv", "jv"),
                 new Config(
                         new FeatureConfig(true, ValidationPolicy.Error),
-                        ValidationPolicy.Error,
                         new FeatureConfig(true, ValidationPolicy.Error),
-                        ValidationPolicy.Error,
+                        new FeatureConfig(true, ValidationPolicy.Error),
+                        new FeatureConfig(true, ValidationPolicy.Error),
+                        new FeatureConfig(true, ValidationPolicy.Error),
+                        new FeatureConfig(true, ValidationPolicy.Error),
                         Config.ReductionState.NonReduced,
                         "1",
                         ChecksumModes.LOCAL,
                         "SHA-1",
-                        new FeatureConfig(true, ValidationPolicy.Error),
-                        new FeatureConfig(true, ValidationPolicy.Error),
                         Config.HermeticInclusion.Exclude));
         var groupId = GroupId.of("g");
         var artifactId = ArtifactId.of("a");
