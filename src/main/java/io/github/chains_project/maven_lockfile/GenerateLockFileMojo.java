@@ -53,7 +53,6 @@ public class GenerateLockFileMojo extends AbstractLockfileMojo {
             return;
         }
         PluginLogManager.setLog(getLog());
-        Deprecations.warnAboutParameters(this, session.getUserProperties(), project, mojo, lockfileName);
         try {
             LockFile lockFileFromFile = Files.exists(getLockFilePath(project, lockfileName))
                     ? LockFile.readLockFile(getLockFilePath(project, lockfileName))
@@ -66,7 +65,6 @@ public class GenerateLockFileMojo extends AbstractLockfileMojo {
                         + ". Supported versions are 1 to " + LockFile.LATEST_LOCKFILE_VERSION + ".");
             }
             Config config = getConfigFromFile ? getConfig(lockFileFromFile) : getConfig();
-            Deprecations.warnAboutLockfile(this, mojo, lockfileName, formatVersion, config);
             if (config.isHermetic()) {
                 ensureHermeticExtensionRegistered();
             }

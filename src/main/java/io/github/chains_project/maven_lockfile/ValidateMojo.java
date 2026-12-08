@@ -40,7 +40,6 @@ public class ValidateMojo extends AbstractLockfileMojo {
             return;
         }
         PluginLogManager.setLog(getLog());
-        Deprecations.warnAboutParameters(this, session.getUserProperties(), project, mojo, lockfileName);
         try {
             getLog().info("Validating lock file ...");
             LockFile lockFileFromFile = LockFile.readLockFile(getLockFilePath(project, lockfileName));
@@ -50,7 +49,6 @@ public class ValidateMojo extends AbstractLockfileMojo {
                 baseConfig = getConfig();
             }
             Config config = mergeConfigWithCliArgs(baseConfig);
-            Deprecations.warnAboutLockfile(this, mojo, lockfileName, lockFileFromFile.getLockfileVersion(), config);
             Environment environment = null;
             if (config.environment().isIncluded()) {
                 environment = generateMetaInformation();

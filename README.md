@@ -80,8 +80,6 @@ Most flags belong to a single goal:
 
 `lockfileName` applies to all three goals, and `skip` to `generate` and `validate`.
 
-Passing a flag to a goal it does not belong to logs a deprecation warning, and will be an error in 6.0.0 (see [#1575](https://github.com/chains-project/maven-lockfile/issues/1575)).
-
 - `reduced` (`-Dreduced=false`) will reduce the lockfile only containing the dependencies after dependency resolution conflicts are resolved. This format is smaller, and easier to review and read. Only use this if you do not need the full dependency tree.
 - `includeMavenPlugins` (`-DincludeMavenPlugins=true`, default=true) controls whether Maven plugins are included in the lockfile. Maven plugins are included by default so plugin artifacts are validated as part of the build. Set `-DincludeMavenPlugins=false` to opt out.
 - `allowDependencyValidationFailure` (`-DallowDependencyValidationFailure=true`, default=false) allow a mismatch in the project's coordinates or its dependency tree, printing a warning instead of an error. It does not cover the other checks, which each have their own `allow*ValidationFailure` flag. Use with caution: the dependencies are then no longer guaranteed.
@@ -326,7 +324,7 @@ If one occurrence of an artifact has a different checksum or repository than its
 
 `validate` and `freeze` read both versions. `generate` keeps the version of the existing lockfile unless `lockfileVersion` is given, so regenerating, e.g. with the GitHub Action, does not switch formats. Older releases cannot read version 2 and fail validation with missing dependencies. Releases that support it reject any newer `lockFileVersion` and ask you to upgrade.
 
-6.0.0 will not read version 1 ([#1732](https://github.com/chains-project/maven-lockfile/issues/1732)), so `generate`, `validate` and `freeze` warn when they meet it. Switch with `generate -DlockfileVersion=2`.
+6.0.0 will not read version 1 ([#1732](https://github.com/chains-project/maven-lockfile/issues/1732)). Switch with `generate -DlockfileVersion=2`.
 
 
 ## GithubAction

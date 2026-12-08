@@ -100,7 +100,6 @@ public abstract class AbstractLockfileMojo extends AbstractMojo {
     @Parameter(property = "checksumMode")
     protected String checksumMode;
 
-    // No defaultValue: null means "not set", so validate can warn when it is passed (see Deprecations).
     @Parameter(property = "reduced")
     protected Boolean reduced;
 
