@@ -2308,17 +2308,17 @@
       "boms": []
     },
     {
-      "artifact": "pkg:maven/org.codehaus.plexus/plexus-xml@4.2.1",
+      "artifact": "pkg:maven/org.codehaus.plexus/plexus-xml@4.2.2",
       "scope": "provided",
       "parentPom": {
-        "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+        "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
         "boms": [
           {
             "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
           }
         ]
       },
-      "selectedVersion": "4.2.1",
+      "selectedVersion": "4.2.2",
       "included": true,
       "children": [
         {
@@ -17524,7 +17524,7 @@
       "version": "6.0.0-SNAPSHOT",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "4bdc8ebdb1de6b22fd2eb164a2414a17df9f55e4d7616c51857bc4ddb4e55286"
+      "checksum": "b7e17d4899415f5c12e2730601794f287fa99b1aa806717e211b00d6f81d8436"
     },
     "pkg:maven/io.github.erdtman/java-json-canonicalization@1.1": {
       "groupId": "io.github.erdtman",
@@ -20787,13 +20787,13 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/3.1.0/plexus-xml-3.1.0.jar",
       "repositoryId": "central"
     },
-    "pkg:maven/org.codehaus.plexus/plexus-xml@4.2.1": {
+    "pkg:maven/org.codehaus.plexus/plexus-xml@4.2.2": {
       "groupId": "org.codehaus.plexus",
       "artifactId": "plexus-xml",
-      "version": "4.2.1",
+      "version": "4.2.2",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "5a14132025a5fdf344db433a4d1e308ca353b816db6806d7e11067e0707a58ec",
-      "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/4.2.1/plexus-xml-4.2.1.jar",
+      "checksum": "53b84f8f7441093e13d3b2cbc3d0935048e7cc9a264ae68ea9130c7d8b5f3b7e",
+      "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-xml/4.2.2/plexus-xml-4.2.2.jar",
       "repositoryId": "central"
     },
     "pkg:maven/org.codehaus.plexus/plexus@1.0.10?type=pom": {
