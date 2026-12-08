@@ -415,17 +415,17 @@
       "included": true,
       "children": [
         {
-          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
           "scope": "provided",
           "parentPom": {
-            "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+            "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
             "boms": [
               {
                 "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
           "children": [],
           "boms": []
@@ -651,17 +651,17 @@
           "included": true,
           "children": [
             {
-              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
               "scope": "test",
               "parentPom": {
-                "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                 "boms": [
                   {
                     "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
               "children": [],
               "boms": []
@@ -695,17 +695,17 @@
           "boms": []
         },
         {
-          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
           "scope": "test",
           "parentPom": {
-            "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+            "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
             "boms": [
               {
                 "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
           "children": [],
           "boms": []
@@ -1054,17 +1054,17 @@
           "included": true,
           "children": [
             {
-              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
               "scope": "provided",
               "parentPom": {
-                "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                 "boms": [
                   {
                     "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
               "children": [],
               "boms": []
@@ -1255,17 +1255,17 @@
               "boms": []
             },
             {
-              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
               "scope": "provided",
               "parentPom": {
-                "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                 "boms": [
                   {
                     "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
               "children": [],
               "boms": []
@@ -1294,17 +1294,17 @@
           "included": true,
           "children": [
             {
-              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
               "scope": "provided",
               "parentPom": {
-                "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                 "boms": [
                   {
                     "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
               "children": [],
               "boms": []
@@ -1438,17 +1438,17 @@
                   "boms": []
                 },
                 {
-                  "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+                  "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
                   "scope": "provided",
                   "parentPom": {
-                    "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                    "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                     "boms": [
                       {
                         "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                       }
                     ]
                   },
-                  "selectedVersion": "4.2.0",
+                  "selectedVersion": "4.3.0",
                   "included": false,
                   "children": [],
                   "boms": []
@@ -1457,17 +1457,17 @@
               "boms": []
             },
             {
-              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
               "scope": "provided",
               "parentPom": {
-                "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                 "boms": [
                   {
                     "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
               "children": [],
               "boms": []
@@ -1802,17 +1802,17 @@
           "boms": []
         },
         {
-          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
           "scope": "provided",
           "parentPom": {
-            "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+            "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
             "boms": [
               {
                 "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
           "children": [],
           "boms": []
@@ -1907,17 +1907,17 @@
       "included": true,
       "children": [
         {
-          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
           "scope": "provided",
           "parentPom": {
-            "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+            "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
             "boms": [
               {
                 "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
           "children": [],
           "boms": []
@@ -2006,17 +2006,17 @@
           "boms": []
         },
         {
-          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
           "scope": "provided",
           "parentPom": {
-            "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+            "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
             "boms": [
               {
                 "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": true,
           "children": [],
           "boms": []
@@ -2061,17 +2061,17 @@
               "boms": []
             },
             {
-              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+              "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
               "scope": "provided",
               "parentPom": {
-                "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+                "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
                 "boms": [
                   {
                     "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
                   }
                 ]
               },
-              "selectedVersion": "4.2.0",
+              "selectedVersion": "4.3.0",
               "included": false,
               "children": [],
               "boms": []
@@ -2097,17 +2097,17 @@
           "boms": []
         },
         {
-          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.2.0",
+          "artifact": "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0",
           "scope": "test",
           "parentPom": {
-            "artifact": "pkg:maven/org.codehaus.plexus/plexus@27?type=pom",
+            "artifact": "pkg:maven/org.codehaus.plexus/plexus@28?type=pom",
             "boms": [
               {
                 "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
               }
             ]
           },
-          "selectedVersion": "4.2.0",
+          "selectedVersion": "4.3.0",
           "included": false,
           "children": [],
           "boms": []
@@ -17524,7 +17524,7 @@
       "version": "6.0.0-SNAPSHOT",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "ec2ae423a81756655d597c52da968aefa86f89730dd12d73dd2923a9ecabbed0"
+      "checksum": "4bdc8ebdb1de6b22fd2eb164a2414a17df9f55e4d7616c51857bc4ddb4e55286"
     },
     "pkg:maven/io.github.erdtman/java-json-canonicalization@1.1": {
       "groupId": "io.github.erdtman",
@@ -20724,6 +20724,15 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.2.0/plexus-utils-4.2.0.jar",
       "repositoryId": "central"
     },
+    "pkg:maven/org.codehaus.plexus/plexus-utils@4.3.0": {
+      "groupId": "org.codehaus.plexus",
+      "artifactId": "plexus-utils",
+      "version": "4.3.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "e8984b1f5c10e1b9e7abcce7f073f215b99b5a50b185256b7cb55575aefb96b5",
+      "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/4.3.0/plexus-utils-4.3.0.jar",
+      "repositoryId": "central"
+    },
     "pkg:maven/org.codehaus.plexus/plexus-velocity@2.2.0": {
       "groupId": "org.codehaus.plexus",
       "artifactId": "plexus-velocity",
@@ -20895,6 +20904,16 @@
       "checksumAlgorithm": "SHA-256",
       "checksum": "dbc7d80d79d3760fed777bea9e41b1c0a370442ea8ecf930d04a6a5620d36b6e",
       "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/27/plexus-27.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.codehaus.plexus/plexus@28?type=pom": {
+      "groupId": "org.codehaus.plexus",
+      "artifactId": "plexus",
+      "version": "28",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f67dc540a194ffd4872e01478d3cb09622acc5de14403df4e6e5ac9c487d8ce8",
+      "resolved": "https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/28/plexus-28.pom",
       "repositoryId": "central"
     },
     "pkg:maven/org.codehaus.plexus/plexus@3.3.1?type=pom": {
