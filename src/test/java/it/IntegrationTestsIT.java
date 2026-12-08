@@ -10,6 +10,7 @@ import com.google.common.io.BaseEncoding;
 import com.soebes.itf.jupiter.extension.MavenGoal;
 import com.soebes.itf.jupiter.extension.MavenJupiterExtension;
 import com.soebes.itf.jupiter.extension.MavenTest;
+import com.soebes.itf.jupiter.extension.SystemProperty;
 import com.soebes.itf.jupiter.maven.MavenExecutionResult;
 import io.github.chains_project.maven_lockfile.checksum.ChecksumModes;
 import io.github.chains_project.maven_lockfile.data.*;
@@ -175,6 +176,8 @@ public class IntegrationTestsIT {
     }
 
     @MavenTest
+    // OW2 takes 14-17 s to finish the TLS handshake, longer than Maven's 10 s default.
+    @SystemProperty(value = "aether.connector.connectTimeout", content = "60000")
     public void pinnedSnapshotDependencyShouldSucceed(MavenExecutionResult result) throws Exception {
         // contract: a dependency pinned to a timestamped snapshot build is locked with that version and its checksum.
         System.out.println("Running 'pinnedSnapshotDependencyShouldSucceed' integration test.");
