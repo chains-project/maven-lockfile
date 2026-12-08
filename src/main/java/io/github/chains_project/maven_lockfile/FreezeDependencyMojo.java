@@ -10,6 +10,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
+import org.apache.maven.execution.MavenSession;
 import org.apache.maven.model.Build;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.model.DependencyManagement;
@@ -18,6 +19,7 @@ import org.apache.maven.model.Plugin;
 import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
 import org.apache.maven.model.io.xpp3.MavenXpp3Writer;
 import org.apache.maven.plugin.AbstractMojo;
+import org.apache.maven.plugin.MojoExecution;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -43,6 +45,9 @@ public class FreezeDependencyMojo extends AbstractMojo {
     @Parameter(defaultValue = "${project}", readonly = true, required = true)
     private MavenProject project;
 
+    @Parameter(defaultValue = "${session}", readonly = true, required = true)
+    private MavenSession session;
+
     @Parameter(defaultValue = "pom.lockfile.xml", property = "pomLockfileOutput")
     private String pomLockfileOutput;
 
@@ -52,13 +57,24 @@ public class FreezeDependencyMojo extends AbstractMojo {
     @Parameter(defaultValue = "true", property = "exactVersionStrings")
     private String exactVersionStrings;
 
+    @Parameter(defaultValue = "false", property = "skip")
+    private boolean skip;
+
+    @Parameter(defaultValue = "${mojoExecution}", readonly = true)
+    private MojoExecution mojo;
+
     /**
      * Freezes the dependencies of the project. Every dependency will be locked to a specific version.
      *
      * @throws MojoExecutionException if the lock file is invalid or could not be read.
      */
     public void execute() throws MojoExecutionException {
+        if (skip) {
+            getLog().info("Skipping maven-lockfile");
+            return;
+        }
         PluginLogManager.setLog(getLog());
+        AbstractLockfileMojo.rejectParametersOfOtherGoals(mojo, project, session);
         File pomFile = project.getFile();
         File pomLockFile = new File(project.getBasedir(), pomLockfileOutput);
         try {

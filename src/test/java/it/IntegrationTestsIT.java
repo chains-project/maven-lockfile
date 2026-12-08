@@ -83,6 +83,25 @@ public class IntegrationTestsIT {
     }
 
     @MavenTest
+    public void wrongGoalParameterShouldFail(MavenExecutionResult result) throws Exception {
+        // contract: validate fails when it is given a parameter that only generate declares.
+        System.out.println("Running 'wrongGoalParameterShouldFail' integration test.");
+        assertThat(result).isFailure();
+        assertThat(Files.readString(result.getMavenLog().getStdout()))
+                .contains("Parameter 'includeMavenPlugins' belongs to the 'generate' goal, not 'validate'.");
+    }
+
+    @MavenTest
+    @SystemProperty(value = "reduced", content = "true")
+    public void wrongGoalUserPropertyShouldFail(MavenExecutionResult result) throws Exception {
+        // contract: validate fails when a parameter that only generate declares is passed with -D.
+        System.out.println("Running 'wrongGoalUserPropertyShouldFail' integration test.");
+        assertThat(result).isFailure();
+        assertThat(Files.readString(result.getMavenLog().getStdout()))
+                .contains("Parameter 'reduced' belongs to the 'generate' goal, not 'validate'.");
+    }
+
+    @MavenTest
     public void singleDependencyCheckMustFail(MavenExecutionResult result) throws Exception {
         // contract: a changed dependency should fail the build.
         // we changed the group id of "groupId": "org.opentest4j", to "groupId": "org.opentest4j5",
