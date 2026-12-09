@@ -2,8 +2,19 @@
 
 ## Supported Versions
 
-The only supported version is the latest major version. Security fixes are not
-backported to earlier releases.
+| Version | Supported          |
+| ------- | ------------------ |
+| 6.x     | :white_check_mark: |
+| 5.x     | :white_check_mark: |
+| < 5.0   | :x:                |
+
+Security fixes are made on `main` and released in the next 6.x version. They are
+also backported to the `5.x` branch and released as a 5.x version, so that users
+can move to 6.x, which needs the lockfile to be regenerated, on their own
+schedule. Only the latest release of each line gets fixes.
+
+5.x is supported for a transition period after 6.0.0. Its end of support will be
+announced in this file.
 
 ## Reporting a Vulnerability
 
