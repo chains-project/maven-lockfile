@@ -101,7 +101,10 @@ public final class LockFileEquality {
         Set<Pom> safeA = a == null ? Collections.emptySet() : a;
         Set<Pom> safeB = b == null ? Collections.emptySet() : b;
         return safeA.size() == safeB.size()
-                && safeA.stream().allMatch(pA -> safeB.stream().anyMatch(pB -> pomEqual(pA, pB, compareParentChains)));
+                && safeA.stream()
+                        .allMatch(pA -> safeB.stream()
+                                .anyMatch(pB -> pomEqual(pA, pB, compareParentChains)
+                                        && pomSetsEqual(pA.getBoms(), pB.getBoms(), compareParentChains)));
     }
 
     public static boolean pomEqual(Pom a, Pom b, boolean compareParentChains) {
@@ -150,6 +153,7 @@ public final class LockFileEquality {
                 && Objects.equals(orNone(a.getRepositoryId()), orNone(b.getRepositoryId()))
                 && Objects.equals(a.getChecksumAlgorithm(), b.getChecksumAlgorithm())
                 && Objects.equals(a.getChecksum(), b.getChecksum())
+                && pomSetsEqual(a.getBoms(), b.getBoms(), true)
                 && parentPomEqual(a.getParent(), b.getParent());
     }
 
