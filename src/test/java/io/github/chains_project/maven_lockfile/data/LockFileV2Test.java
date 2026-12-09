@@ -113,6 +113,16 @@ class LockFileV2Test {
     }
 
     @Test
+    void unreferenced_artifact_entry_is_rejected() {
+        String json = "{\"lockFileVersion\": 2, \"dependencies\": [],"
+                + " \"artifacts\": {\"pkg:maven/a/b@1\": {\"groupId\": \"a\"}}}";
+
+        assertThatThrownBy(() -> LockFile.fromJson(json, "lockfile.json"))
+                .isInstanceOf(LockFileFormatException.class)
+                .hasMessageContaining("pkg:maven/a/b@1");
+    }
+
+    @Test
     void purl_encodes_qualifiers_and_reserved_characters() {
         JsonObject coordinates = new JsonObject();
         coordinates.addProperty("groupId", "org.example");

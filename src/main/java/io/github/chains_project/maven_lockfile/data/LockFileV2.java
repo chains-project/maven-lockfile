@@ -11,7 +11,9 @@ import com.google.gson.JsonPrimitive;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 /**
  * Lockfile format version 2: the content of version 1, with each artifact's coordinates, checksum and repository
@@ -89,11 +91,13 @@ final class LockFileV2 {
      * Converts a version 2 lockfile tree to the version 1 shape. {@code lockFileVersion} is left as is, so the model
      * read from the result still records the format of the file. The input is not modified.
      *
-     * @throws LockFileFormatException if an {@code artifact} reference has no entry in the {@code artifacts} table
+     * @throws LockFileFormatException if an {@code artifact} reference has no entry in the {@code artifacts} table, or
+     *     an entry has no reference
      */
     static JsonObject decode(JsonObject v2) throws LockFileFormatException {
         JsonElement table = v2.get(ARTIFACTS);
         JsonObject artifacts = table != null && table.isJsonObject() ? table.getAsJsonObject() : new JsonObject();
+        Set<String> unused = new TreeSet<>(artifacts.keySet());
         JsonObject v1 = new JsonObject();
         for (Map.Entry<String, JsonElement> member : v2.entrySet()) {
             String key = member.getKey();
@@ -103,8 +107,12 @@ final class LockFileV2 {
             } else if (kind == null) {
                 v1.add(key, member.getValue().deepCopy());
             } else {
-                v1.add(key, decodeChild(member.getValue(), kind, null, artifacts));
+                v1.add(key, decodeChild(member.getValue(), kind, null, artifacts, unused));
             }
+        }
+        if (!unused.isEmpty()) {
+            throw new LockFileFormatException(
+                    "Invalid lockfile: no " + ARTIFACT + " refers to these \"" + ARTIFACTS + "\" entries: " + unused);
         }
         return v1;
     }
@@ -220,24 +228,26 @@ final class LockFileV2 {
     // ---------------------------------------------------------------- decoding
 
     /** Decodes an object or an array of objects of the given kind; anything else is copied. */
-    private static JsonElement decodeChild(JsonElement value, Kind kind, JsonElement enclosingId, JsonObject artifacts)
+    private static JsonElement decodeChild(
+            JsonElement value, Kind kind, JsonElement enclosingId, JsonObject artifacts, Set<String> unused)
             throws LockFileFormatException {
         if (value.isJsonObject()) {
-            return decodeObject(value.getAsJsonObject(), kind, enclosingId, artifacts);
+            return decodeObject(value.getAsJsonObject(), kind, enclosingId, artifacts, unused);
         }
         if (value.isJsonArray()) {
             JsonArray result = new JsonArray();
             for (JsonElement element : value.getAsJsonArray()) {
-                result.add(decodeChild(element, kind, enclosingId, artifacts));
+                result.add(decodeChild(element, kind, enclosingId, artifacts, unused));
             }
             return result;
         }
         return value.deepCopy();
     }
 
-    private static JsonObject decodeObject(JsonObject v2, Kind kind, JsonElement enclosingId, JsonObject artifacts)
+    private static JsonObject decodeObject(
+            JsonObject v2, Kind kind, JsonElement enclosingId, JsonObject artifacts, Set<String> unused)
             throws LockFileFormatException {
-        JsonObject entry = v2.has(ARTIFACT) ? lookUp(v2.get(ARTIFACT), artifacts) : null;
+        JsonObject entry = v2.has(ARTIFACT) ? lookUp(v2.get(ARTIFACT), artifacts, unused) : null;
         JsonObject v1 = new JsonObject();
         if (entry != null) {
             select(entry, kind == Kind.DEPENDENCY_NODE ? COORDINATES : GAV)
@@ -267,18 +277,20 @@ final class LockFileV2 {
             } else if (childKind == null) {
                 v1.add(field, member.getValue().deepCopy());
             } else {
-                v1.add(field, decodeChild(member.getValue(), childKind, id, artifacts));
+                v1.add(field, decodeChild(member.getValue(), childKind, id, artifacts, unused));
             }
         }
         return v1;
     }
 
-    private static JsonObject lookUp(JsonElement reference, JsonObject artifacts) throws LockFileFormatException {
+    private static JsonObject lookUp(JsonElement reference, JsonObject artifacts, Set<String> unused)
+            throws LockFileFormatException {
         JsonElement entry = reference.isJsonPrimitive() ? artifacts.get(reference.getAsString()) : null;
         if (entry == null || !entry.isJsonObject()) {
             throw new LockFileFormatException(
                     "Invalid lockfile: " + ARTIFACT + " " + reference + " has no entry in \"" + ARTIFACTS + "\"");
         }
+        unused.remove(reference.getAsString());
         return entry.getAsJsonObject();
     }
 
