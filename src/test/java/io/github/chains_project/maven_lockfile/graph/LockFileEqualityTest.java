@@ -256,6 +256,14 @@ class LockFileEqualityTest {
     }
 
     @Test
+    void parentPomsEqualForAll_falseWhenProjectParentPomDiffers() {
+        Pom project = new Pom(G, A, V, "pom.xml", null, null, "SHA-256", "abc123", bomPom("parent", "pc"));
+        var a = new LockFile(G, A, V, project, Set.of(), Set.of(), Set.of(), null, Set.of());
+        var b = lockFile(Set.of(), Set.of(), Set.of());
+        assertThat(LockFileEquality.parentPomsEqualForAll(a, b)).isFalse();
+    }
+
+    @Test
     void parentPomsEqualForAll_falseWhenOneNodeHasParentPomAndOtherDoesNot() {
         Pom parent = bomPom("parent", "pc1");
         var a = lockFile(Set.of(nodeWithParentPom("dep", "c1", parent)), Set.of(), Set.of());

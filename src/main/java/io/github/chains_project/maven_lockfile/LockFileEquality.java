@@ -122,6 +122,7 @@ public final class LockFileEquality {
     }
 
     public static boolean parentPomsEqualForAll(LockFile a, LockFile b) {
+        if (!parentPomEqual(a.getPom().getParent(), b.getPom().getParent())) return false;
         if (!nodeParentPomsEqual(a.getDependencies(), b.getDependencies())) return false;
         for (MavenPlugin pA : a.getMavenPlugins()) {
             Optional<MavenPlugin> pB = findMatchingPlugin(pA, b.getMavenPlugins());
