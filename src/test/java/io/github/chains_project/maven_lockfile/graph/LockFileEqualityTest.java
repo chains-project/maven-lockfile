@@ -207,9 +207,19 @@ class LockFileEqualityTest {
         assertThat(LockFileEquality.bomsEqualForAll(a, b, true)).isFalse();
     }
 
+    @Test
+    void bomsEqualForAll_falseWhenImportedBomDiffers() {
+        Pom bom1 = bomPom("bom", "bc");
+        Pom bom2 = bomPom("bom", "bc");
+        bom1.setBoms(Set.of(bomPom("imported", "ic")));
+        var a = lockFile(Set.of(), Set.of(), Set.of(bom1));
+        var b = lockFile(Set.of(), Set.of(), Set.of(bom2));
+        assertThat(LockFileEquality.bomsEqualForAll(a, b, false)).isFalse();
+    }
+
     // -------------------------------------------------------------------------
     // parentPomsEqualForAll — parentPom on every dependency node and plugin (recursive)
-    // Ignores: BOMs, node checksums (only uses GAV as a matching key)
+    // Ignores: per-node BOMs, node checksums (only uses GAV as a matching key)
     // -------------------------------------------------------------------------
 
     @Test
@@ -246,6 +256,14 @@ class LockFileEqualityTest {
     }
 
     @Test
+    void parentPomsEqualForAll_falseWhenProjectParentPomDiffers() {
+        Pom project = new Pom(G, A, V, "pom.xml", null, null, "SHA-256", "abc123", bomPom("parent", "pc"));
+        var a = new LockFile(G, A, V, project, Set.of(), Set.of(), Set.of(), null, Set.of());
+        var b = lockFile(Set.of(), Set.of(), Set.of());
+        assertThat(LockFileEquality.parentPomsEqualForAll(a, b)).isFalse();
+    }
+
+    @Test
     void parentPomsEqualForAll_falseWhenOneNodeHasParentPomAndOtherDoesNot() {
         Pom parent = bomPom("parent", "pc1");
         var a = lockFile(Set.of(nodeWithParentPom("dep", "c1", parent)), Set.of(), Set.of());
@@ -256,9 +274,21 @@ class LockFileEqualityTest {
     @Test
     void parentPomsEqualForAll_ignoresPerNodeBoms() {
         Pom parent = bomPom("parent", "pc");
-        Pom bom = bomPom("bom", "bc");
-        var a = lockFile(Set.of(nodeWithParentPom("dep", "c1", parent)), Set.of(), Set.of());
-        var b = lockFile(Set.of(nodeWithBom("dep", "c1", bom)), Set.of(), Set.of());
+        DependencyNode depA = nodeWithParentPom("dep", "c1", parent);
+        DependencyNode depB = nodeWithParentPom("dep", "c1", parent);
+        depA.setBoms(Set.of(bomPom("bom", "bc")));
+        var a = lockFile(Set.of(depA), Set.of(), Set.of());
+        var b = lockFile(Set.of(depB), Set.of(), Set.of());
+        assertThat(LockFileEquality.parentPomsEqualForAll(a, b)).isTrue();
+    }
+
+    @Test
+    void parentPomsEqualForAll_falseWhenParentPomBomDiffers() {
+        Pom parent1 = bomPom("parent", "pc");
+        Pom parent2 = bomPom("parent", "pc");
+        parent1.setBoms(Set.of(bomPom("bom", "bc")));
+        var a = lockFile(Set.of(nodeWithParentPom("dep", "c1", parent1)), Set.of(), Set.of());
+        var b = lockFile(Set.of(nodeWithParentPom("dep", "c1", parent2)), Set.of(), Set.of());
         assertThat(LockFileEquality.parentPomsEqualForAll(a, b)).isFalse();
     }
 }
