@@ -3086,3 +3086,30 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 5.19.2
+## Changelog
+
+## 🐛 Fixes
+- ceabb09 fix: validate the project POM's parent (5.x) (#1821)
+- c5aa40b fix: validate the BOMs that POMs import (5.x) (#1819)
+
+## 🧰 Tasks
+- 7ae3711 chore: release version 5.19.2
+- 6e60c95 chore: upload the regenerated lockfile on failure (#1813)
+- 5831a1e chore: push lockfile updates with the app token (#1785)
+- 072177c chore: update lockfile
+- 82da623 chore: bump lockfile actions version to `5.19.1`
+- 5df15c6 chore: set snapshot version 5.19.2-SNAPSHOT
+
+---
+- a6f9a53 :arrow_up:(deps): Update dependency org.codehaus.plexus:plexus-xml to v4.2.2 (#1806)
+- 2465cb8 :arrow_up:(deps): Update dependency org.codehaus.plexus:plexus-utils to v4.3.0 (#1807)
+- ed89970 :arrow_up:(deps): Update step-security/harden-runner action to v2.24.0 (#1803)
+- 66e1329 :arrow_up:(deps): Update dependency org.apache.groovy:groovy to v6.0.1 (#1801)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()

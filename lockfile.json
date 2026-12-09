@@ -1,14 +1,14 @@
 {
   "artifactId": "maven-lockfile",
   "groupId": "io.github.chains-project",
-  "version": "5.19.2",
+  "version": "5.19.3-SNAPSHOT",
   "pom": {
     "groupId": "io.github.chains-project",
     "artifactId": "maven-lockfile",
-    "version": "5.19.2",
+    "version": "5.19.3-SNAPSHOT",
     "relativePath": "pom.xml",
     "checksumAlgorithm": "SHA-256",
-    "checksum": "d158da243b3b1bfbecd38560db8605cd1453fce9bbe6f1b25fb8ad72f4eddf77"
+    "checksum": "852dcbde4e94575037ede95ea390515a1ed98a0e176fba8c986fb3b053f85883"
   },
   "lockFileVersion": 1,
   "dependencies": [
