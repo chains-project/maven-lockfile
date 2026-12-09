@@ -1,14 +1,14 @@
 {
   "artifactId": "maven-lockfile",
   "groupId": "io.github.chains-project",
-  "version": "5.19.2-SNAPSHOT",
+  "version": "5.19.2",
   "pom": {
     "groupId": "io.github.chains-project",
     "artifactId": "maven-lockfile",
-    "version": "5.19.2-SNAPSHOT",
+    "version": "5.19.2",
     "relativePath": "pom.xml",
     "checksumAlgorithm": "SHA-256",
-    "checksum": "0df95f23ade1e69c85da9850395479749454adb29ae959b1a2692ca5c60a4053"
+    "checksum": "d158da243b3b1bfbecd38560db8605cd1453fce9bbe6f1b25fb8ad72f4eddf77"
   },
   "lockFileVersion": 1,
   "dependencies": [
@@ -37023,8 +37023,8 @@
       "allowEnvironmentalValidationFailure": true,
       "includeEnvironment": true,
       "reduced": false,
-      "mavenLockfileVersion": "5.19.1",
-      "mavenLockfileChecksum": "97524c0edb96625feb426b6a5c11385acc1c40c24cec43a53bda8283460a6c96",
+      "mavenLockfileVersion": "5.19.2",
+      "mavenLockfileChecksum": "",
       "checksumMode": "remote",
       "checksumAlgorithm": "SHA-256",
       "includeBoms": true,
