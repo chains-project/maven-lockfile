@@ -40,7 +40,7 @@ jobs:
       # its own Maven cache on top, and where that cache only has a plugin's POM, a JAR downloaded
       # earlier loses its _remote.repositories entry and validate records the plugin as unresolved.
       - name: run maven-lockfile (validate lockfile)
-        uses: chains-project/maven-lockfile@afe90beed184783242381d8d4ae0deb1c7cb0d47 # v5.19.1
+        uses: chains-project/maven-lockfile@d2249d7202936e19a9561085eab6158443d1c6d7 # v6.0.0-beta-3
         with:
             github-token: ${{ secrets.GITHUB_TOKEN }}
             include-maven-plugins: true
