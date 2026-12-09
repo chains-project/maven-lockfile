@@ -3041,3 +3041,29 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-4
+## Changelog
+
+## 🐛 Fixes
+- 01e4802 fix: reject unreferenced artifacts entries (#1823)
+- 4831bdc fix: validate the project POM's parent chain (#1822)
+- ae4703b fix: validate the BOMs that POMs import (#1820)
+
+## 🧰 Tasks
+- 4fb0111 chore: release version 6.0.0-beta-4
+- c113dd2 chore: validate releases with the beta-3 Action (#1816)
+- fc9c112 chore: upload the regenerated lockfile on failure (#1812)
+- d465075 chore: run the 6.0.0-beta-3 Action in CI (#1811)
+
+## 📝 Documentation
+- 8f8a67d docs: keep 5.x supported in the security policy (#1818)
+
+---
+- 2a13211 :arrow_up:(deps): Update stefanzweifel/git-auto-commit-action action to v7.3.0 (#1814)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()
