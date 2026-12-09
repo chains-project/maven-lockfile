@@ -42,7 +42,7 @@ jobs:
 
       - name: run maven-lockfile
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: chains-project/maven-lockfile@d2249d7202936e19a9561085eab6158443d1c6d7 # v6.0.0-beta-3
+        uses: chains-project/maven-lockfile@4fb0111d5a80b9034a1efdfd88b4c93be6609055 # v6.0.0-beta-4
         with:
           github-token: ${{ steps.automation-token.outputs.token }}
           include-maven-plugins: true
@@ -51,7 +51,7 @@ jobs:
 
       - name: run maven-lockfile (fork/external)
         if: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
-        uses: chains-project/maven-lockfile@d2249d7202936e19a9561085eab6158443d1c6d7 # v6.0.0-beta-3
+        uses: chains-project/maven-lockfile@4fb0111d5a80b9034a1efdfd88b4c93be6609055 # v6.0.0-beta-4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           include-maven-plugins: true
