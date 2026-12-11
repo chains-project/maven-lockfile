@@ -57,6 +57,9 @@ public class FreezeDependencyMojo extends AbstractMojo {
     @Parameter(defaultValue = "true", property = "exactVersionStrings")
     private String exactVersionStrings;
 
+    @Parameter(defaultValue = "true", property = "includeTransitivePluginDependencies")
+    private boolean includeTransitivePluginDependencies;
+
     @Parameter(defaultValue = "false", property = "skip")
     private boolean skip;
 
@@ -245,20 +248,47 @@ public class FreezeDependencyMojo extends AbstractMojo {
             Set<DependencyNode> pluginDependencies = mavenPlugin.getDependencies();
             if (pluginDependencies != null && !pluginDependencies.isEmpty()) {
                 List<Dependency> dependencies = new ArrayList<>();
-                Queue<DependencyNode> depQueue = new ArrayDeque<>(pluginDependencies);
 
-                while (!depQueue.isEmpty()) {
-                    DependencyNode depNode = depQueue.poll();
-                    if (depNode.isIncluded()) {
+                if (includeTransitivePluginDependencies) {
+                    Queue<DependencyNode> depQueue = new ArrayDeque<>(pluginDependencies);
+
+                    while (!depQueue.isEmpty()) {
+                        DependencyNode depNode = depQueue.poll();
+                        if (depNode.isIncluded()) {
+                            Dependency dep = toMavenDependency(depNode);
+                            String scope = dep.getScope() != null ? dep.getScope() : "compile";
+
+                            // Plugin dependencies can only have scope: compile, runtime, or system
+                            if (scope.equals("compile") || scope.equals("runtime") || scope.equals("system")) {
+                                dependencies.add(dep);
+                            }
+                        }
+                        depQueue.addAll(depNode.getChildren());
+                    }
+                } else {
+                    Map<String, Set<String>> versionsByKey = new HashMap<>();
+
+                    for (DependencyNode depNode : pluginDependencies) {
                         Dependency dep = toMavenDependency(depNode);
                         String scope = dep.getScope() != null ? dep.getScope() : "compile";
-
-                        // Plugin dependencies can only have scope: compile, runtime, or system
                         if (scope.equals("compile") || scope.equals("runtime") || scope.equals("system")) {
+                            versionsByKey
+                                    .computeIfAbsent(dep.getManagementKey(), k -> new HashSet<>())
+                                    .add(depNode.getVersion().getValue());
+                        }
+                    }
+
+                    for (DependencyNode depNode : pluginDependencies) {
+                        Dependency dep = toMavenDependency(depNode);
+                        String scope = dep.getScope() != null ? dep.getScope() : "compile";
+                        if (scope.equals("compile") || scope.equals("runtime") || scope.equals("system")) {
+                            Set<String> versions = versionsByKey.get(dep.getManagementKey());
+                            if (versions != null && versions.size() > 1) {
+                                dep.setVersion(depNode.getVersion().getValue());
+                            }
                             dependencies.add(dep);
                         }
                     }
-                    depQueue.addAll(depNode.getChildren());
                 }
 
                 plugin.setDependencies(dependencies);
