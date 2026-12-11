@@ -43,13 +43,13 @@ jobs:
 
       - name: Update gha.sum
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: chains-project/maven-lockfile/.github/actions/ghasum@afe90beed184783242381d8d4ae0deb1c7cb0d47 # v5.19.1
+        uses: chains-project/maven-lockfile/.github/actions/ghasum@7ae3711f7cd98cf205eb91197a961a8dae067d8f # v5.19.2
         with:
           mode: update
 
       - name: Commit gha.sum
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: "chore: update ghasum checksums"
           file_pattern: .github/workflows/gha.sum
