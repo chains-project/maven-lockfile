@@ -104,6 +104,7 @@ Passing a flag to a goal it does not belong to, as a user property (`-D`) or in 
 For `:freeze` target:
 - `pomLockfileOutput` (default=pom.lockfile.xml) sets the name of the generated flattened pom file. Set it to `pom.xml` to overwrite the original pom file.
 - `exactVersionStrings` (default=true) provide version string as exact parameter `[1.0.0]`, instead of soft requirement `1.0.0`. Plugin versions are always written as `1.0.0`, since Maven does not support version ranges for plugins.
+- `includeTransitivePluginDependencies` (default=true) when true, freeze flattens each plugin's entire dependency tree into direct `<dependency>` entries in the frozen POM. When false, only the direct (root) plugin dependencies from the lockfile are written; their transitive dependencies are resolved from their own POMs at build time. Set to `false` for offline/hermetic builds: Maven does not support `<dependencyManagement>` for plugin dependencies, so flattening transitive dependencies into direct entries can introduce version conflicts (the same artifact pinned to incompatible exact ranges) and alter the resolved dependency graph (promoting a deep transitive changes nearest-wins mediation).
 
 ### Flags example
 
