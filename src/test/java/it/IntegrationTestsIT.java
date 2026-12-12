@@ -1181,7 +1181,9 @@ public class IntegrationTestsIT {
         System.out.println("Running 'buildExtensionsValidationFail' integration test.");
         assertThat(result).isFailure();
         String stdout = Files.readString(result.getMavenLog().getStdout());
-        assertThat(stdout.contains("Missing extensions")).isTrue();
+        assertThat(stdout)
+                .contains("mavenExtensions[kr.motd.maven:os-maven-plugin:1.7.1] -> checksum:"
+                        + " lockfile \"TAMPERED_CHECKSUM_");
     }
 
     @MavenTest
