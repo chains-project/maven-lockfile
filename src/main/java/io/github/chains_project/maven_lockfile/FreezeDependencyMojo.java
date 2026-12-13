@@ -271,7 +271,10 @@ public class FreezeDependencyMojo extends AbstractMojo {
                     for (DependencyNode depNode : pluginDependencies) {
                         Dependency dep = toMavenDependency(depNode);
                         String scope = dep.getScope() != null ? dep.getScope() : "compile";
-                        if (scope.equals("compile") || scope.equals("runtime") || scope.equals("system")) {
+                        // Only runtime and system scopes: compile-scope deps are part of
+                        // the plugin's own static classpath and re-declaring them can drag
+                        // in provided-scope transitives that break offline resolution.
+                        if (scope.equals("runtime") || scope.equals("system")) {
                             versionsByKey
                                     .computeIfAbsent(dep.getManagementKey(), k -> new HashSet<>())
                                     .add(depNode.getVersion().getValue());
@@ -281,7 +284,7 @@ public class FreezeDependencyMojo extends AbstractMojo {
                     for (DependencyNode depNode : pluginDependencies) {
                         Dependency dep = toMavenDependency(depNode);
                         String scope = dep.getScope() != null ? dep.getScope() : "compile";
-                        if (scope.equals("compile") || scope.equals("runtime") || scope.equals("system")) {
+                        if (scope.equals("runtime") || scope.equals("system")) {
                             Set<String> versions = versionsByKey.get(dep.getManagementKey());
                             if (versions != null && versions.size() > 1) {
                                 dep.setVersion(depNode.getVersion().getValue());
