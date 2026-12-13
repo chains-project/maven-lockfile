@@ -3041,3 +3041,24 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-5
+## Changelog
+
+## 🚀 Features
+- 9dba4df feat!: rename the goal prefix to lockfile (#1825)
+
+## 🧰 Tasks
+- e66bf47 chore: release version 6.0.0-beta-5
+- b0418ef chore: run the 6.0.0-beta-4 Action in CI (#1827)
+
+---
+- 740c128 :arrow_up:(deps): Update chains-project/maven-lockfile action to v5.19.2 (#1830)
+- a6d1f61 :arrow_up:(deps): Update stefanzweifel/git-auto-commit-action action to v7.3.1 (#1829)
+- 9d3f0c8 :arrow_up:(deps): Update github/codeql-action action to v4.39.6 (#1828)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()
