@@ -8,7 +8,7 @@
     "version": "5.19.3-SNAPSHOT",
     "relativePath": "pom.xml",
     "checksumAlgorithm": "SHA-256",
-    "checksum": "852dcbde4e94575037ede95ea390515a1ed98a0e176fba8c986fb3b053f85883"
+    "checksum": "72546923943aad828c0e54e1af5d1555b2f34b503b86ce289518f13f3d7a9240"
   },
   "lockFileVersion": 1,
   "dependencies": [
@@ -1459,7 +1459,7 @@
               }
             }
           },
-          "selectedVersion": "2.0.26",
+          "selectedVersion": "2.0.27",
           "included": false,
           "id": "org.apache.maven.resolver:maven-resolver-api:1.9.18",
           "parent": "org.apache.maven:maven-compat:3.9.6",
@@ -2854,7 +2854,7 @@
                   ]
                 }
               },
-              "selectedVersion": "2.0.26",
+              "selectedVersion": "2.0.27",
               "included": false,
               "id": "org.apache.maven.resolver:maven-resolver-api:1.9.24",
               "parent": "org.apache.maven:maven-resolver-provider:3.9.11",
@@ -3571,7 +3571,7 @@
               ]
             }
           },
-          "selectedVersion": "2.0.26",
+          "selectedVersion": "2.0.27",
           "included": false,
           "id": "org.apache.maven.resolver:maven-resolver-api:1.9.24",
           "parent": "org.apache.maven:maven-core:3.9.11",
@@ -3677,7 +3677,7 @@
                   ]
                 }
               },
-              "selectedVersion": "2.0.26",
+              "selectedVersion": "2.0.27",
               "included": false,
               "id": "org.apache.maven.resolver:maven-resolver-api:1.9.24",
               "parent": "org.apache.maven.resolver:maven-resolver-impl:1.9.24",
@@ -3999,7 +3999,7 @@
                   ]
                 }
               },
-              "selectedVersion": "2.0.26",
+              "selectedVersion": "2.0.27",
               "included": false,
               "id": "org.apache.maven.resolver:maven-resolver-api:1.9.24",
               "parent": "org.apache.maven.resolver:maven-resolver-spi:1.9.24",
@@ -4108,7 +4108,7 @@
                   ]
                 }
               },
-              "selectedVersion": "2.0.26",
+              "selectedVersion": "2.0.27",
               "included": false,
               "id": "org.apache.maven.resolver:maven-resolver-api:1.9.24",
               "parent": "org.apache.maven.resolver:maven-resolver-util:1.9.24",
@@ -5233,20 +5233,20 @@
     {
       "groupId": "org.apache.maven.resolver",
       "artifactId": "maven-resolver-api",
-      "version": "2.0.26",
+      "version": "2.0.27",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "6c9d688dfb3472e9989cb8d92e8f0ecd1c1af7150abff90d88f82781993e2d3f",
+      "checksum": "336cebe6c14baa755b656701681eaa34b501145212f504a5b71b5a4b480a67b9",
       "scope": "compile",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/2.0.26/maven-resolver-api-2.0.26.jar",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-api/2.0.27/maven-resolver-api-2.0.27.jar",
       "repositoryId": "central",
       "parentPom": {
         "groupId": "org.apache.maven.resolver",
         "artifactId": "maven-resolver",
-        "version": "2.0.26",
-        "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/2.0.26/maven-resolver-2.0.26.pom",
+        "version": "2.0.27",
+        "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver/2.0.27/maven-resolver-2.0.27.pom",
         "repositoryId": "central",
         "checksumAlgorithm": "SHA-256",
-        "checksum": "5c293606b1c87c61f2d9daf7b7069c3cf300e45fe14461880a12cbf3e5ea78a9",
+        "checksum": "7358a5b2106768d54c1ea0672180c66f32bcbc26080f5f11e3060b06c268daf9",
         "parent": {
           "groupId": "org.apache.maven",
           "artifactId": "maven-parent",
@@ -5280,17 +5280,17 @@
           {
             "groupId": "org.eclipse.jetty",
             "artifactId": "jetty-bom",
-            "version": "12.1.15",
-            "resolved": "https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-bom/12.1.15/jetty-bom-12.1.15.pom",
+            "version": "12.1.16",
+            "resolved": "https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-bom/12.1.16/jetty-bom-12.1.16.pom",
             "repositoryId": "central",
             "checksumAlgorithm": "SHA-256",
-            "checksum": "b2f3532462ddeaf30189686e4ab622f229f41d0023eafee66ebd9c620f3591db"
+            "checksum": "d8918b17ce8ea6ff55131696d12affbaf32d2bf58f146c1fce43b9f0d500764a"
           }
         ]
       },
-      "selectedVersion": "2.0.26",
+      "selectedVersion": "2.0.27",
       "included": true,
-      "id": "org.apache.maven.resolver:maven-resolver-api:2.0.26",
+      "id": "org.apache.maven.resolver:maven-resolver-api:2.0.27",
       "children": [],
       "boms": []
     },
