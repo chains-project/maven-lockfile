@@ -1060,7 +1060,7 @@ public class IntegrationTestsIT {
 
     @MavenTest
     public void freezePluginDependencies(MavenExecutionResult result) throws Exception {
-        // contract: freezing should add plugin dependencies to the frozen POM
+        // contract: freezing should add dynamically resolved plugin dependencies to the frozen POM
         assertThat(result).isSuccessful();
         Path lockfilePomPath = findFile(result, "pom.lockfile.xml");
         assertThat(lockfilePomPath).exists();
