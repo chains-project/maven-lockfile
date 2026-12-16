@@ -1,6 +1,5 @@
 package io.github.chains_project.maven_lockfile.reporting;
 
-import io.github.chains_project.maven_lockfile.JsonUtils;
 import io.github.chains_project.maven_lockfile.LockFileEquality;
 import io.github.chains_project.maven_lockfile.data.Config;
 import io.github.chains_project.maven_lockfile.data.LockFile;
@@ -8,6 +7,8 @@ import io.github.chains_project.maven_lockfile.data.ValidationPolicy;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * All built-in {@link ValidationPhase} implementations, in the order they are run during
@@ -15,7 +16,15 @@ import java.util.Optional;
  */
 public final class ValidationPhases {
 
+    /** Leaves BOMs and parent POMs to the phases that own them. */
+    private static final Predicate<List<String>> OWN_FIELDS =
+            path -> !path.contains("boms") && !path.contains("parentPom");
+
     private ValidationPhases() {}
+
+    private static String format(List<String> mismatches) {
+        return mismatches.stream().map(mismatch -> "  " + mismatch + "\n").collect(Collectors.joining());
+    }
 
     public static List<ValidationPhase> all() {
         return List.of(
@@ -64,11 +73,12 @@ public final class ValidationPhases {
             if (LockFileEquality.pomEqual(fromFile.getPom(), fromProject.getPom(), false)) {
                 return Optional.empty();
             }
-            String msg = "Pom checksum mismatch. Differences:\nYour lockfile pom:\n"
-                    + JsonUtils.toJson(fromFile.getPom())
-                    + "\nYour project pom:\n"
-                    + JsonUtils.toJson(fromProject.getPom())
-                    + "\n";
+            String msg = "Pom checksum mismatch. Differences:\n"
+                    + format(LockFileDifference.diff(
+                            "pom",
+                            fromFile.getPom(),
+                            fromProject.getPom(),
+                            path -> !path.contains("parent") && !path.contains("boms")));
             return Optional.of(msg);
         }
 
@@ -90,7 +100,6 @@ public final class ValidationPhases {
             if (LockFileEquality.coreEqual(fromFile, fromProject)) {
                 return Optional.empty();
             }
-            var diff = LockFileDifference.diff(fromFile, fromProject);
             String msg = "Failed verifying lock file. Lock file validation failed. Differences:\n"
                     + "Your lockfile from file is for: "
                     + fromFile.getGroupId().getValue() + ":"
@@ -100,10 +109,8 @@ public final class ValidationPhases {
                     + fromProject.getGroupId().getValue() + ":"
                     + fromProject.getName().getValue() + ":"
                     + fromProject.getVersion().getValue() + "\n"
-                    + "Missing dependencies in lock file:\n "
-                    + JsonUtils.toJson(diff.getMissingDependenciesInFile()) + "\n"
-                    + "Missing dependencies in project:\n "
-                    + JsonUtils.toJson(diff.getMissingDependenciesInProject()) + "\n";
+                    + format(LockFileDifference.diff(
+                            "dependencies", fromFile.getDependencies(), fromProject.getDependencies(), OWN_FIELDS));
             return Optional.of(msg);
         }
 
@@ -128,19 +135,17 @@ public final class ValidationPhases {
             if (pluginsEqual && extensionsEqual) {
                 return Optional.empty();
             }
-            var diff = LockFileDifference.diff(fromFile, fromProject);
             String msg = "Maven plugin validation failed. Differences:\n";
             if (!pluginsEqual) {
-                msg += "Missing plugins in lockfile:\n "
-                        + JsonUtils.toJson(diff.getMissingPluginsInFile()) + "\n"
-                        + "Missing plugins in project:\n "
-                        + JsonUtils.toJson(diff.getMissingPluginsInProject()) + "\n";
+                msg += format(LockFileDifference.diff(
+                        "mavenPlugins", fromFile.getMavenPlugins(), fromProject.getMavenPlugins(), OWN_FIELDS));
             }
             if (!extensionsEqual) {
-                msg += "Missing extensions in lockfile:\n "
-                        + JsonUtils.toJson(diff.getMissingExtensionsInFile()) + "\n"
-                        + "Missing extensions in project:\n "
-                        + JsonUtils.toJson(diff.getMissingExtensionsInProject()) + "\n";
+                msg += format(LockFileDifference.diff(
+                        "mavenExtensions",
+                        fromFile.getMavenExtensions(),
+                        fromProject.getMavenExtensions(),
+                        path -> true));
             }
             return Optional.of(msg);
         }
@@ -160,13 +165,18 @@ public final class ValidationPhases {
 
         @Override
         public Optional<String> validate(LockFile fromFile, LockFile fromProject, Config config) {
-            if (LockFileEquality.bomsEqualForAll(
-                    fromFile, fromProject, config.parentPom().isIncluded())) {
+            boolean compareParentChains = config.parentPom().isIncluded();
+            if (LockFileEquality.bomsEqualForAll(fromFile, fromProject, compareParentChains)) {
                 return Optional.empty();
             }
-            return Optional.of("Bom validation failed."
-                    + " The BOM membership or BOM POM data of dependencies differs"
-                    + " between the lockfile and the project.");
+            Predicate<List<String>> bomFields =
+                    path -> path.contains("boms") && (compareParentChains || !path.contains("parent"));
+            return Optional.of("Bom validation failed. Differences:\n"
+                    + format(LockFileDifference.diff("boms", fromFile.getBoms(), fromProject.getBoms(), bomFields))
+                    + format(LockFileDifference.diff(
+                            "dependencies", fromFile.getDependencies(), fromProject.getDependencies(), bomFields))
+                    + format(LockFileDifference.diff(
+                            "mavenPlugins", fromFile.getMavenPlugins(), fromProject.getMavenPlugins(), bomFields)));
         }
 
         @Override
@@ -187,9 +197,15 @@ public final class ValidationPhases {
             if (LockFileEquality.parentPomsEqualForAll(fromFile, fromProject)) {
                 return Optional.empty();
             }
-            return Optional.of("Parent POM validation failed."
-                    + " The parentPom of one or more dependencies or plugins differs"
-                    + " between the lockfile and the project.");
+            Predicate<List<String>> parentPomFields = path -> path.contains("parentPom");
+            return Optional.of("Parent POM validation failed. Differences:\n"
+                    + format(LockFileDifference.diff(
+                            "dependencies", fromFile.getDependencies(), fromProject.getDependencies(), parentPomFields))
+                    + format(LockFileDifference.diff(
+                            "mavenPlugins",
+                            fromFile.getMavenPlugins(),
+                            fromProject.getMavenPlugins(),
+                            parentPomFields)));
         }
 
         @Override
