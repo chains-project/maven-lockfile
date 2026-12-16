@@ -3,6 +3,7 @@ package io.github.chains_project.maven_lockfile.resolvers;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
 import io.github.chains_project.maven_lockfile.checksum.AbstractChecksumCalculator;
@@ -17,6 +18,8 @@ import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
 import org.apache.maven.artifact.Artifact;
+import org.apache.maven.artifact.DefaultArtifact;
+import org.apache.maven.artifact.handler.DefaultArtifactHandler;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.model.Dependency;
@@ -388,6 +391,48 @@ class BomResolverTest {
                 verify(mockedProjectBuilder.constructed().get(0))
                         .buildFromGav(expectedGroupId, expectedArtifactId, expectedVersion);
             }
+        }
+    }
+
+    /**
+     * A BOM that declares no {@code <packaging>}, such as org.ow2.asm:asm-bom, gets Maven's default
+     * packaging "jar". Only its POM file exists, so that is what must be looked up.
+     */
+    @Test
+    void resolveForProject_looksUpBomWithoutPackagingAsPom() {
+        Model bomModel = new Model();
+        bomModel.setGroupId("com.example.bom");
+        bomModel.setArtifactId("test-bom");
+        bomModel.setVersion("1.0.0");
+        MavenProject bomProject = new MavenProject(bomModel);
+        bomProject.setOriginalModel(bomModel);
+        bomProject.setArtifact(new DefaultArtifact(
+                "com.example.bom", "test-bom", "1.0.0", null, "jar", null, new DefaultArtifactHandler("jar")));
+
+        Dependency bomImport = new Dependency();
+        bomImport.setGroupId("com.example.bom");
+        bomImport.setArtifactId("test-bom");
+        bomImport.setVersion("1.0.0");
+        bomImport.setType("pom");
+        bomImport.setScope("import");
+        DependencyManagement depMgmt = new DependencyManagement();
+        depMgmt.addDependency(bomImport);
+        Model model = new Model();
+        model.setDependencyManagement(depMgmt);
+        MavenProject project = new MavenProject(model);
+        project.setOriginalModel(model);
+
+        when(checksumCalculator.calculateArtifactChecksum(argThat(a -> a != null && "pom".equals(a.getType()))))
+                .thenReturn("checksum-of-the-pom");
+
+        try (var mockedProjectBuilder = mockConstruction(
+                ProjectBuilder.class,
+                (mock, context) -> when(mock.buildFromGav("com.example.bom", "test-bom", "1.0.0"))
+                        .thenReturn(Optional.of(bomProject)))) {
+            Set<Pom> boms = new BomResolver(session, repositories, checksumCalculator).resolveForProject(project);
+
+            assertThat(boms).extracting(Pom::getChecksum).containsExactly("checksum-of-the-pom");
+            verify(checksumCalculator).getArtifactResolvedField(argThat(a -> "pom".equals(a.getType())));
         }
     }
 
