@@ -11,6 +11,11 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Verify action checksums
+        uses: $/.github/actions/ghasum
+        with:
+          mode: install
+
       - name: Harden Runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
@@ -43,9 +48,7 @@ jobs:
 
       - name: Update gha.sum
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: chains-project/maven-lockfile/.github/actions/ghasum@7ae3711f7cd98cf205eb91197a961a8dae067d8f # v5.19.2
-        with:
-          mode: update
+        run: ghasum update
 
       - name: Commit gha.sum
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}

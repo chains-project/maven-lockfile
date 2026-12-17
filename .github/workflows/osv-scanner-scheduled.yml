@@ -18,6 +18,9 @@ jobs:
   scan-scheduled:
     runs-on: ubuntu-latest
     steps:
+    - name: Verify action checksums
+      uses: $/.github/actions/ghasum
+
     - name: Harden Runner
       uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
       with:
@@ -36,9 +39,6 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-
-    - name: Verify action checksums
-      uses: chains-project/maven-lockfile/.github/actions/ghasum@7ae3711f7cd98cf205eb91197a961a8dae067d8f # v5.19.2
 
     - name: Run scanner
       uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
