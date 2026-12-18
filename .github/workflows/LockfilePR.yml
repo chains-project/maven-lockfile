@@ -8,6 +8,9 @@ jobs:
   check-lockfile:
     runs-on: ubuntu-26.04
     steps:
+      - name: Verify action checksums
+        uses: $/.github/actions/ghasum
+
       - name: Harden Runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
@@ -25,9 +28,6 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Verify action checksums
-        uses: chains-project/maven-lockfile/.github/actions/ghasum@7ae3711f7cd98cf205eb91197a961a8dae067d8f # v5.19.2
 
       # A push with GITHUB_TOKEN does not start workflows, so CI would wait for approval on the regenerated
       # lockfile. Only for pull requests from this repository: forks get no secrets and only verify.
