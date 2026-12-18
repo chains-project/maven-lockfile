@@ -17,6 +17,7 @@
           "scope": "compile",
           "selectedVersion": "3.12.0",
           "included": true,
+          "dynamicallyResolved": true,
           "children": []
         },
         {
@@ -24,6 +25,7 @@
           "scope": "runtime",
           "selectedVersion": "9.5",
           "included": true,
+          "dynamicallyResolved": true,
           "children": []
         }
       ]

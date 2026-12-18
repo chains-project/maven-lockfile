@@ -195,6 +195,12 @@ public class FreezeDependencyMojo extends AbstractMojo {
 
     /**
      * Updates the plugins in the POM model with plugin dependencies from the lock file.
+     * Only dynamically resolved dependencies (those captured by DynamicResolutionSpy at
+     * execution time, not declared in any POM) are written as plugin {@code <dependency>}
+     * entries. Static dependencies are already on the plugin's classpath and re-declaring
+     * them can cause plugins that re-resolve their {@code <dependency>} entries (e.g.
+     * Surefire's SurefireDependencyResolver) to encounter transitive artifacts not present
+     * in the local repository.
      *
      * @param pomModel the POM model to update
      * @param mavenPlugins the set of Maven plugins from the lock file
@@ -241,24 +247,19 @@ public class FreezeDependencyMojo extends AbstractMojo {
             // does not resolve version ranges for plugins (MNG-3799, MNG-6351).
             plugin.setVersion(mavenPlugin.getVersion().getValue());
 
-            // Add plugin dependencies if they exist
+            // Add only dynamically resolved plugin dependencies
             Set<DependencyNode> pluginDependencies = mavenPlugin.getDependencies();
             if (pluginDependencies != null && !pluginDependencies.isEmpty()) {
                 List<Dependency> dependencies = new ArrayList<>();
-                Queue<DependencyNode> depQueue = new ArrayDeque<>(pluginDependencies);
+                Set<String> seen = new HashSet<>();
 
-                while (!depQueue.isEmpty()) {
-                    DependencyNode depNode = depQueue.poll();
-                    if (depNode.isIncluded()) {
-                        Dependency dep = toMavenDependency(depNode);
-                        String scope = dep.getScope() != null ? dep.getScope() : "compile";
-
-                        // Plugin dependencies can only have scope: compile, runtime, or system
-                        if (scope.equals("compile") || scope.equals("runtime") || scope.equals("system")) {
-                            dependencies.add(dep);
+                for (DependencyNode depNode : pluginDependencies) {
+                    if (depNode.isDynamicallyResolved() && depNode.isIncluded()) {
+                        String ga = depNode.getGroupId().getValue() + ":" + depNode.getArtifactId().getValue();
+                        if (seen.add(ga)) {
+                            dependencies.add(toMavenDependency(depNode));
                         }
                     }
-                    depQueue.addAll(depNode.getChildren());
                 }
 
                 plugin.setDependencies(dependencies);

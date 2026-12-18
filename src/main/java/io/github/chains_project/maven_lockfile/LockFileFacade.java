@@ -356,6 +356,7 @@ public class LockFileFacade {
             // version is the one used.
             node.setSelectedVersion(artifact.getVersion());
             node.setIncluded(true);
+            node.setDynamicallyResolved(true);
             String pluginKey = gavKey(artifact.getTriggeringPluginGroupId(), artifact.getTriggeringPluginArtifactId());
             byPlugin.computeIfAbsent(pluginKey, k -> new TreeSet<>()).add(node);
         } catch (Exception e) {
