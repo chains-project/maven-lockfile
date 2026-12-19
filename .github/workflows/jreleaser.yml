@@ -37,7 +37,28 @@ jobs:
       - name: Harden Runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            central.sonatype.com:443
+            fulcio.sigstore.dev:443
+            github.com:443
+            keys.openpgp.org:443
+            keyserver.ubuntu.com:443
+            maven.artifacts.atlassian.com:443
+            oss.sonatype.org:443
+            packages.atlassian.com:443
+            pgp.mit.edu:443
+            proxy.golang.org:443
+            rekor.sigstore.dev:443
+            release-assets.githubusercontent.com:443
+            repo.maven.apache.org:443
+            repo.spring.io:443
+            repo1.maven.org:443
+            repository.ow2.org:443
+            sum.golang.org:443
+            tuf-repo-cdn.sigstore.dev:443
+            uploads.github.com:443
 
       - name: Refuse a major release from 5.x
         if: github.ref_name == '5.x' && inputs.version == 'major'
