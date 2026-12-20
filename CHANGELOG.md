@@ -3041,3 +3041,25 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-6
+## Changelog
+
+## 🧰 Tasks
+- ef3550f chore: release version 6.0.0-beta-6
+- f8d6f89 chore: block egress in release workflows (#1848)
+
+---
+- 685c21d :arrow_up:(deps): Update step-security/harden-runner action to v2.24.1 (#1852)
+- 87fada0 :arrow_up:(deps): Update actions/create-github-app-token action to v3.5.0 (#1850)
+- 513d03f :arrow_up:(deps): Update google/osv-scanner-action action to v2.8.0 (#1846)
+- cb7fe94 :arrow_up:(deps): Update dependency org.apache.maven.plugins:maven-surefire-plugin to v3.7.0 (#1843)
+- de0ae96 :arrow_up:(deps): Update github/codeql-action action to v4.39.7 (#1837)
+- a3f45c2 :arrow_up:(deps): Update dependency org.apache.maven.plugins:maven-failsafe-plugin to v3.7.0 (#1838)
+- 903d768 :arrow_up:(deps): Update dependency org.apache.maven.resolver:maven-resolver-api to v2.0.27 (#1834)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Claude Opus 5.5 ()
