@@ -21,6 +21,9 @@ jobs:
     environment: release
 
     steps:
+      - name: Verify action checksums
+        uses: $/.github/actions/ghasum
+
       - name: Harden Runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
@@ -51,9 +54,6 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Verify action checksums
-        uses: chains-project/maven-lockfile/.github/actions/ghasum@7ae3711f7cd98cf205eb91197a961a8dae067d8f # v5.19.2
 
       # Keep this before any step that populates ~/.m2 (setup-java cache, mvn). The action restores
       # its own Maven cache on top, and where that cache only has a plugin's POM, a JAR downloaded
