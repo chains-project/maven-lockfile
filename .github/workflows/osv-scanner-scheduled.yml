@@ -41,7 +41,7 @@ jobs:
         persist-credentials: false
 
     - name: Run scanner
-      uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+      uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
       continue-on-error: true
       with:
         scan-args: |-
@@ -50,7 +50,7 @@ jobs:
           ./pom.xml
 
     - name: "Run osv-scanner-reporter"
-      uses: google/osv-scanner-action/osv-reporter-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
+      uses: google/osv-scanner-action/osv-reporter-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
       with:
         scan-args: |-
           --output=results.sarif
