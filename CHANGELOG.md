@@ -3041,3 +3041,19 @@ We'd like to thank the following people for their contributions:
 - Aman Sharma ([@algomaster99](https://github.com/algomaster99))
 - Claude ()
 - Claude Opus 5.5 ()
+
+# 6.0.0-beta-7
+## Changelog
+
+## 🧰 Tasks
+- 4dd0843 chore: release version 6.0.0-beta-7
+- c372934 chore: Update ghasum and ghasum action (#1845)
+
+---
+- 8108bfd :arrow_up:(deps): Update google/osv-scanner-action action to v2.8.1 (#1855)
+
+
+## Contributors
+We'd like to thank the following people for their contributions:
+- Aman Sharma ([@algomaster99](https://github.com/algomaster99))
+- Eric Cornelissen ([@ericcornelissen](https://github.com/ericcornelissen))
