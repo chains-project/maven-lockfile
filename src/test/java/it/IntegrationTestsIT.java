@@ -1208,6 +1208,26 @@ public class IntegrationTestsIT {
     }
 
     @MavenTest
+    public void bomPomWithoutPackaging(MavenExecutionResult result) throws Exception {
+        // contract: a BOM that declares no packaging is locked with the URL and checksum of its POM file.
+        System.out.println("Running 'bomPomWithoutPackaging' integration test.");
+        assertThat(result).isSuccessful();
+        Path lockFilePath = findFile(result, "lockfile.json");
+        assertThat(lockFilePath).exists();
+        var lockFile = LockFile.readLockFile(lockFilePath);
+
+        var asmBom = lockFile.getBoms().stream()
+                .filter(bom -> bom.getGroupId().getValue().equals("org.ow2.asm")
+                        && bom.getArtifactId().getValue().equals("asm-bom")
+                        && bom.getVersion().getValue().equals("9.5"))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("asm-bom not found in lockfile BOMs"));
+
+        assertThat(asmBom.getResolved().getValue()).endsWith("/org/ow2/asm/asm-bom/9.5/asm-bom-9.5.pom");
+        assertThat(asmBom.getChecksum()).isEqualTo("71756b35dd837db638806f00f4077e8bb35fe8d80bd674e8141a307c811635bf");
+    }
+
+    @MavenTest
     @MavenGoal("verify")
     public void dynamicResolutionCapture(MavenExecutionResult result) throws Exception {
         // contract: Surefire resolves its JUnit-Platform provider (and the provider's own parent
