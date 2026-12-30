@@ -17604,7 +17604,7 @@
       "version": "6.0.0-SNAPSHOT",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "0145e930a35b76cd5c6b7183ba1503ea105ac892dda99f7e7fff56a2b4378707"
+      "checksum": "75dc79e8cc8e22049c774756ce933010b172d4cb6d596fb838c0566432e0dfef"
     },
     "pkg:maven/io.github.erdtman/java-json-canonicalization@1.1": {
       "groupId": "io.github.erdtman",
