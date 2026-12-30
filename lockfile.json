@@ -7227,13 +7227,13 @@
       }
     },
     {
-      "artifact": "pkg:maven/org.apache.maven.plugins/maven-enforcer-plugin@3.7.0",
+      "artifact": "pkg:maven/org.apache.maven.plugins/maven-enforcer-plugin@3.8.0",
       "dependencies": [
         {
-          "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer-api@3.7.0",
+          "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer-api@3.8.0",
           "scope": "compile",
           "parentPom": {
-            "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.7.0?type=pom",
+            "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.8.0?type=pom",
             "parent": {
               "artifact": "pkg:maven/org.apache.maven/maven-parent@50?type=pom",
               "parent": {
@@ -7246,16 +7246,16 @@
               ]
             }
           },
-          "selectedVersion": "3.7.0",
+          "selectedVersion": "3.8.0",
           "included": true,
           "children": [],
           "boms": []
         },
         {
-          "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer-rules@3.7.0",
+          "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer-rules@3.8.0",
           "scope": "compile",
           "parentPom": {
-            "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.7.0?type=pom",
+            "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.8.0?type=pom",
             "parent": {
               "artifact": "pkg:maven/org.apache.maven/maven-parent@50?type=pom",
               "parent": {
@@ -7268,7 +7268,7 @@
               ]
             }
           },
-          "selectedVersion": "3.7.0",
+          "selectedVersion": "3.8.0",
           "included": true,
           "children": [
             {
@@ -7321,12 +7321,12 @@
               "boms": []
             },
             {
-              "artifact": "pkg:maven/org.apache.commons/commons-lang3@3.21.0",
+              "artifact": "pkg:maven/org.apache.commons/commons-lang3@3.22.0",
               "scope": "compile",
               "parentPom": {
-                "artifact": "pkg:maven/org.apache.commons/commons-parent@105?type=pom",
+                "artifact": "pkg:maven/org.apache.commons/commons-parent@107?type=pom",
                 "parent": {
-                  "artifact": "pkg:maven/org.apache/apache@39?type=pom"
+                  "artifact": "pkg:maven/org.apache/apache@40?type=pom"
                 },
                 "boms": [
                   {
@@ -7337,16 +7337,16 @@
                   }
                 ]
               },
-              "selectedVersion": "3.21.0",
+              "selectedVersion": "3.22.0",
               "included": true,
               "children": [],
               "boms": []
             },
             {
-              "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer-api@3.7.0",
+              "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer-api@3.8.0",
               "scope": "compile",
               "parentPom": {
-                "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.7.0?type=pom",
+                "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.8.0?type=pom",
                 "parent": {
                   "artifact": "pkg:maven/org.apache.maven/maven-parent@50?type=pom",
                   "parent": {
@@ -7359,7 +7359,7 @@
                   ]
                 }
               },
-              "selectedVersion": "3.7.0",
+              "selectedVersion": "3.8.0",
               "included": false,
               "children": [],
               "boms": []
@@ -7478,7 +7478,7 @@
         }
       ],
       "parentPom": {
-        "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.7.0?type=pom",
+        "artifact": "pkg:maven/org.apache.maven.enforcer/enforcer@3.8.0?type=pom",
         "parent": {
           "artifact": "pkg:maven/org.apache.maven/maven-parent@50?type=pom",
           "parent": {
@@ -17604,7 +17604,7 @@
       "version": "6.0.0-SNAPSHOT",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "75dc79e8cc8e22049c774756ce933010b172d4cb6d596fb838c0566432e0dfef"
+      "checksum": "79b127a1478b350a4c39b80b17a29bac2d905f69b428bba634b4996173177ccd"
     },
     "pkg:maven/io.github.erdtman/java-json-canonicalization@1.1": {
       "groupId": "io.github.erdtman",
@@ -17964,13 +17964,13 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.commons/commons-lang3@3.21.0": {
+    "pkg:maven/org.apache.commons/commons-lang3@3.22.0": {
       "groupId": "org.apache.commons",
       "artifactId": "commons-lang3",
-      "version": "3.21.0",
+      "version": "3.22.0",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "a2af247ec4db6eb8947e18e23e0433e4871a7c5d0a40e1f92e46ede54ae1defe",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.21.0/commons-lang3-3.21.0.jar",
+      "checksum": "2ea88052c8662bf51874f4159467ba24b040b22dfd54d2596e11936896c76192",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar",
       "repositoryId": "central"
     },
     "pkg:maven/org.apache.commons/commons-parent@103?type=pom": {
@@ -17991,6 +17991,16 @@
       "checksumAlgorithm": "SHA-256",
       "checksum": "31a68daabb4b361453788b9045ac87a6ae87c705e578facd99e4d9ddb6a481e9",
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/105/commons-parent-105.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@107?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "107",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3b38ba6b152b096162e883b3f10ef1c40a8f37cf9d9392a34cab8fd580a98ffa",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/107/commons-parent-107.pom",
       "repositoryId": "central"
     },
     "pkg:maven/org.apache.commons/commons-parent@14?type=pom": {
@@ -18643,32 +18653,32 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/doxia/doxia/2.1.0/doxia-2.1.0.pom",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.maven.enforcer/enforcer-api@3.7.0": {
+    "pkg:maven/org.apache.maven.enforcer/enforcer-api@3.8.0": {
       "groupId": "org.apache.maven.enforcer",
       "artifactId": "enforcer-api",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "dd5cf65d2ac587e78828e19f701237ab8cfe5902b62fef9331b300612737391e",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/enforcer/enforcer-api/3.7.0/enforcer-api-3.7.0.jar",
+      "checksum": "77407b47c33e89a667e24f21a1d056b30b737d3cf596c6c022ef68eb60ea208f",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/enforcer/enforcer-api/3.8.0/enforcer-api-3.8.0.jar",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.maven.enforcer/enforcer-rules@3.7.0": {
+    "pkg:maven/org.apache.maven.enforcer/enforcer-rules@3.8.0": {
       "groupId": "org.apache.maven.enforcer",
       "artifactId": "enforcer-rules",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "8c08e3499c7b901807e05d8937c44c77f73a639824fa76bb3786580a2525cd65",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/enforcer/enforcer-rules/3.7.0/enforcer-rules-3.7.0.jar",
+      "checksum": "aa9c25f6a438448692c6c693f3bccd011f49891b49dae9e78ee132fa00e105c1",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/enforcer/enforcer-rules/3.8.0/enforcer-rules-3.8.0.jar",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.maven.enforcer/enforcer@3.7.0?type=pom": {
+    "pkg:maven/org.apache.maven.enforcer/enforcer@3.8.0?type=pom": {
       "groupId": "org.apache.maven.enforcer",
       "artifactId": "enforcer",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "f3614aea9f3a30287a846ee6262a9636e0eb9874244271b47df1517a149b43e6",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/enforcer/enforcer/3.7.0/enforcer-3.7.0.pom",
+      "checksum": "7c908d53834ce94e96a3796d0ceed070bf39156d941c231ef6300811d5d5e4b3",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/enforcer/enforcer/3.8.0/enforcer-3.8.0.pom",
       "repositoryId": "central"
     },
     "pkg:maven/org.apache.maven.plugin-testing/maven-plugin-testing-harness@4.0.0-beta-4": {
@@ -18808,13 +18818,13 @@
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-deploy-plugin/3.2.0/maven-deploy-plugin-3.2.0.jar",
       "repositoryId": "central"
     },
-    "pkg:maven/org.apache.maven.plugins/maven-enforcer-plugin@3.7.0": {
+    "pkg:maven/org.apache.maven.plugins/maven-enforcer-plugin@3.8.0": {
       "groupId": "org.apache.maven.plugins",
       "artifactId": "maven-enforcer-plugin",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "d2e4d609aba86e080ad6aeb859ee3790c0685270e211f56902fe0ccb4a9b412b",
-      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-enforcer-plugin/3.7.0/maven-enforcer-plugin-3.7.0.jar",
+      "checksum": "5d395eb28961386a6cca5a0223de711c0c74df4a4586c52c382e9e894e45b552",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-enforcer-plugin/3.8.0/maven-enforcer-plugin-3.8.0.jar",
       "repositoryId": "central"
     },
     "pkg:maven/org.apache.maven.plugins/maven-failsafe-plugin@3.7.0": {
