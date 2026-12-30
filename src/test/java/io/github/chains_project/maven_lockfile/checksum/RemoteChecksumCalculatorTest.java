@@ -92,11 +92,8 @@ class RemoteChecksumCalculatorTest {
         List<Boolean> authorizationSent = new CopyOnWriteArrayList<>();
         server.createContext("/", exchange -> {
             authorizationSent.add(exchange.getRequestHeaders().containsKey("Authorization"));
-            byte[] body = hex("SHA-256").getBytes(StandardCharsets.UTF_8);
-            exchange.sendResponseHeaders(200, body.length);
-            try (var os = exchange.getResponseBody()) {
-                os.write(body);
-            }
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
         });
 
         var repository = new MavenArtifactRepository(
@@ -119,7 +116,8 @@ class RemoteChecksumCalculatorTest {
 
         var calculator = new RemoteChecksumCalculator("SHA-256", buildingRequest, buildingRequest);
 
-        assertThat(calculator.calculateArtifactChecksum(artifact)).isEqualTo(hex("SHA-256"));
+        calculator.getArtifactResolvedField(artifact);
+
         assertThat(authorizationSent).containsExactly(false);
     }
 

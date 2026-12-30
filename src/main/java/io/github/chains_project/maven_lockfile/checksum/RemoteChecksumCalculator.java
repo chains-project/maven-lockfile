@@ -1,6 +1,7 @@
 package io.github.chains_project.maven_lockfile.checksum;
 
 import com.google.common.io.BaseEncoding;
+import io.github.chains_project.maven_lockfile.PlaceholderUtils;
 import io.github.chains_project.maven_lockfile.data.RepositoryId;
 import io.github.chains_project.maven_lockfile.data.ResolvedUrl;
 import io.github.chains_project.maven_lockfile.reporting.PluginLogManager;
@@ -21,15 +22,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.regex.Pattern;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.project.ProjectBuildingRequest;
 
 public class RemoteChecksumCalculator extends AbstractChecksumCalculator {
-
-    /** An expression such as {@code ${env.MAVEN_USERNAME}} that Maven left in a settings.xml value. */
-    private static final Pattern UNRESOLVED_EXPRESSION = Pattern.compile("\\$\\{[^}]*}");
 
     private final ProjectBuildingRequest artifactBuildingRequest;
     private final ProjectBuildingRequest pluginBuildingRequest;
@@ -317,7 +314,8 @@ public class RemoteChecksumCalculator extends AbstractChecksumCalculator {
     }
 
     private static boolean hasUnresolvedExpression(String credential) {
-        return credential != null && UNRESOLVED_EXPRESSION.matcher(credential).find();
+        return credential != null
+                && PlaceholderUtils.PLACEHOLDER.matcher(credential).find();
     }
 
     @Override
