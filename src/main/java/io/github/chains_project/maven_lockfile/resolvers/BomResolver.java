@@ -1,5 +1,6 @@
 package io.github.chains_project.maven_lockfile.resolvers;
 
+import io.github.chains_project.maven_lockfile.PlaceholderUtils;
 import io.github.chains_project.maven_lockfile.checksum.AbstractChecksumCalculator;
 import io.github.chains_project.maven_lockfile.data.ArtifactId;
 import io.github.chains_project.maven_lockfile.data.GroupId;
@@ -12,7 +13,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.model.Dependency;
@@ -80,8 +80,6 @@ public class BomResolver {
         return boms;
     }
 
-    private static final Pattern PLACEHOLDER = Pattern.compile("\\$\\{([^}]+)}");
-
     /**
      * Replaces every {@code ${...}} placeholder in the given text with its value.
      * Placeholders that cannot be resolved are left untouched.
@@ -92,7 +90,7 @@ public class BomResolver {
         if (text == null) {
             return null;
         }
-        return PLACEHOLDER.matcher(text).replaceAll(match -> {
+        return PlaceholderUtils.PLACEHOLDER.matcher(text).replaceAll(match -> {
             String value = resolveProperty(match.group(1), project);
             return Matcher.quoteReplacement(value != null ? value : match.group());
         });
