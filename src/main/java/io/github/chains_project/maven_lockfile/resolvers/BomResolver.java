@@ -151,8 +151,8 @@ public class BomResolver {
             MavenProject project, AbstractChecksumCalculator checksumCalculator, Pom parent) {
         var dependency = project.getModel();
 
-        // Look up the POM file. The type of project.getArtifact() is the POM's packaging, which
-        // defaults to "jar" when none is declared (org.ow2.asm:asm-bom), and no such jar exists.
+        // <packaging /> of project.getArtifact() is the "jar" by default when nothing exists upstream.
+        // BOMs are pom packaging type so we request them explicitly.
         var pomArtifact = new DefaultArtifact(
                 project.getGroupId(),
                 project.getArtifactId(),
