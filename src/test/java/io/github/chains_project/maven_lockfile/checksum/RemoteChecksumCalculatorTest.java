@@ -12,9 +12,11 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.CopyOnWriteArrayList;
 import org.apache.maven.artifact.DefaultArtifact;
 import org.apache.maven.artifact.handler.DefaultArtifactHandler;
 import org.apache.maven.artifact.repository.ArtifactRepositoryPolicy;
+import org.apache.maven.artifact.repository.Authentication;
 import org.apache.maven.artifact.repository.MavenArtifactRepository;
 import org.apache.maven.artifact.repository.layout.DefaultRepositoryLayout;
 import org.apache.maven.artifact.versioning.VersionRange;
@@ -82,6 +84,43 @@ class RemoteChecksumCalculatorTest {
         // A case-sensitive comparison rejects the upper-case .sha1 and yields ""; case-insensitive
         // matching accepts the artifact and returns its SHA-256.
         assertThat(calculator.calculateArtifactChecksum(artifact)).isEqualTo(hex("SHA-256"));
+    }
+
+    @Test
+    void doesNotSendCredentialsThatAreUnresolvedExpressions() {
+        // An unset ${env.X} stays in the credentials as literal text and only makes the repository answer 401.
+        List<Boolean> authorizationSent = new CopyOnWriteArrayList<>();
+        server.createContext("/", exchange -> {
+            authorizationSent.add(exchange.getRequestHeaders().containsKey("Authorization"));
+            byte[] body = hex("SHA-256").getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, body.length);
+            try (var os = exchange.getResponseBody()) {
+                os.write(body);
+            }
+        });
+
+        var repository = new MavenArtifactRepository(
+                "test-repo",
+                serverUrl + "/",
+                new DefaultRepositoryLayout(),
+                new ArtifactRepositoryPolicy(),
+                new ArtifactRepositoryPolicy());
+        repository.setAuthentication(new Authentication("${env.MAVEN_USERNAME}", "${env.MAVEN_PASSWORD}"));
+        var buildingRequest = new DefaultProjectBuildingRequest();
+        buildingRequest.setRemoteRepositories(List.of(repository));
+        var artifact = new DefaultArtifact(
+                "com.example",
+                "my-artifact",
+                VersionRange.createFromVersion("1.0.0"),
+                "compile",
+                "jar",
+                null,
+                new DefaultArtifactHandler("jar"));
+
+        var calculator = new RemoteChecksumCalculator("SHA-256", buildingRequest, buildingRequest);
+
+        assertThat(calculator.calculateArtifactChecksum(artifact)).isEqualTo(hex("SHA-256"));
+        assertThat(authorizationSent).containsExactly(false);
     }
 
     @Test

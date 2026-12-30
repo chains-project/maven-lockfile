@@ -21,11 +21,15 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.regex.Pattern;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.project.ProjectBuildingRequest;
 
 public class RemoteChecksumCalculator extends AbstractChecksumCalculator {
+
+    /** An expression such as {@code ${env.MAVEN_USERNAME}} that Maven left in a settings.xml value. */
+    private static final Pattern UNRESOLVED_EXPRESSION = Pattern.compile("\\$\\{[^}]*}");
 
     private final ProjectBuildingRequest artifactBuildingRequest;
     private final ProjectBuildingRequest pluginBuildingRequest;
@@ -279,6 +283,8 @@ public class RemoteChecksumCalculator extends AbstractChecksumCalculator {
      * Adds HTTP Basic authentication credentials to the request builder if the repository has
      * authentication configured. Maven decrypts settings.xml server passwords before plugin
      * execution, so {@code repository.getAuthentication()} already contains plaintext credentials.
+     * Maven also replaces {@code ${env.X}} expressions when it reads settings.xml, so a credential that still
+     * contains an expression belongs to an unset variable and is not sent.
      *
      * @throws IllegalStateException if credentials are configured but the repository URL does not
      *     use HTTPS, to prevent credential exposure over an unencrypted connection.
@@ -286,6 +292,13 @@ public class RemoteChecksumCalculator extends AbstractChecksumCalculator {
     private HttpRequest.Builder addAuth(HttpRequest.Builder builder, ArtifactRepository repository) {
         var auth = repository.getAuthentication();
         if (auth != null && auth.getUsername() != null && !auth.getUsername().isEmpty()) {
+            if (hasUnresolvedExpression(auth.getUsername()) || hasUnresolvedExpression(auth.getPassword())) {
+                PluginLogManager.getLog()
+                        .debug(String.format(
+                                "Not sending credentials for repository %s: they contain an unresolved ${...} expression",
+                                repository.getId()));
+                return builder;
+            }
             if (!repository.getUrl().toLowerCase(Locale.ROOT).startsWith("https://")) {
                 throw new IllegalStateException(
                         "Repository '" + repository.getId() + "' has credentials configured but uses a plain HTTP URL ("
@@ -301,6 +314,10 @@ public class RemoteChecksumCalculator extends AbstractChecksumCalculator {
             return builder.header("Authorization", "Basic " + encoded);
         }
         return builder;
+    }
+
+    private static boolean hasUnresolvedExpression(String credential) {
+        return credential != null && UNRESOLVED_EXPRESSION.matcher(credential).find();
     }
 
     @Override
