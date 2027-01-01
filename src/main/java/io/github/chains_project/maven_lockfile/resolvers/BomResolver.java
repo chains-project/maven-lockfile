@@ -13,6 +13,8 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.apache.maven.artifact.DefaultArtifact;
+import org.apache.maven.artifact.handler.DefaultArtifactHandler;
 import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.model.Dependency;
@@ -149,8 +151,18 @@ public class BomResolver {
             MavenProject project, AbstractChecksumCalculator checksumCalculator, Pom parent) {
         var dependency = project.getModel();
 
-        var repoInfo = checksumCalculator.getArtifactResolvedField(project.getArtifact());
-        var checksum = checksumCalculator.calculateArtifactChecksum(project.getArtifact());
+        // <packaging /> of project.getArtifact() is the "jar" by default when nothing exists upstream.
+        // BOMs are pom packaging type so we request them explicitly.
+        var pomArtifact = new DefaultArtifact(
+                project.getGroupId(),
+                project.getArtifactId(),
+                project.getVersion(),
+                null,
+                "pom",
+                null,
+                new DefaultArtifactHandler("pom"));
+        var repoInfo = checksumCalculator.getArtifactResolvedField(pomArtifact);
+        var checksum = checksumCalculator.calculateArtifactChecksum(pomArtifact);
         var checksumAlgorithm = checksumCalculator.getChecksumAlgorithm();
 
         return new Pom(
