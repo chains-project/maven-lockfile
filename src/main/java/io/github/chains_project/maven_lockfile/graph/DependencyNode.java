@@ -34,6 +34,8 @@ public class DependencyNode implements Comparable<DependencyNode> {
 
     private boolean included;
 
+    private boolean dynamicallyResolved;
+
     NodeId id;
 
     @Expose(serialize = false, deserialize = false)
@@ -214,6 +216,14 @@ public class DependencyNode implements Comparable<DependencyNode> {
      */
     public boolean isIncluded() {
         return included;
+    }
+
+    public void setDynamicallyResolved(boolean dynamicallyResolved) {
+        this.dynamicallyResolved = dynamicallyResolved;
+    }
+
+    public boolean isDynamicallyResolved() {
+        return dynamicallyResolved;
     }
 
     @Override
